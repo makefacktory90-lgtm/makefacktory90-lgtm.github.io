@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" shape-rendering="crispEdges">
+      <defs><clipPath id="c1"><rect x="50" y="82" width="240" height="38"/></clipPath><clipPath id="c2"><rect x="50" y="122" width="240" height="34"/></clipPath></defs>
+      <g transform="rotate(-17 54 118)"><rect x="50" y="82" width="240" height="38" fill="#fff"/><g clip-path="url(#c1)" fill="#16090a"><path d="M50 120l28-38h32l-28 38zM114 120l28-38h32l-28 38zM178 120l28-38h32l-28 38zM242 120l28-38h32l-28 38z"/></g></g>
+      <rect x="50" y="122" width="240" height="160" fill="#FF393F"/>
+      <rect x="50" y="122" width="240" height="34" fill="#fff"/><g clip-path="url(#c2)" fill="#16090a"><path d="M50 122l28 34h32l-28-34zM114 122l28 34h32l-28-34zM178 122l28 34h32l-28-34zM242 122l28 34h32l-28-34z"/></g>
+      <circle cx="62" cy="120" r="6" fill="#FF393F" shape-rendering="auto"/>
+      <g fill="#0a0506"><rect x="78" y="184" width="184" height="10"/><rect x="88" y="194" width="72" height="10"/><rect x="180" y="194" width="72" height="10"/><rect x="88" y="204" width="62" height="10"/><rect x="190" y="204" width="62" height="10"/><rect x="98" y="214" width="42" height="10"/><rect x="200" y="214" width="42" height="10"/></g>
+      <g fill="#fff"><rect x="98" y="194" width="10" height="10"/><rect x="118" y="194" width="10" height="10"/><rect x="108" y="204" width="10" height="10"/><rect x="190" y="194" width="10" height="10"/><rect x="210" y="194" width="10" height="10"/><rect x="200" y="204" width="10" height="10"/></g>
+      <rect x="144" y="248" width="52" height="8" fill="#0a0506"/><rect x="196" y="240" width="8" height="8" fill="#0a0506"/>
+      <g fill="#fff"><path d="M6 206h30v-10h14v48H18v-10H6v-8H0v-12h6z"/><path d="M334 206h-30v-10h-14v48h32v-10h12v-8h6v-12h-6z"/></g>
+    </svg>

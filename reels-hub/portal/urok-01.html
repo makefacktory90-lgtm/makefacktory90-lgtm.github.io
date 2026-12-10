@@ -1,0 +1,44 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 1: Наговорили и ушли</title><style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#EDE9E3;font-family:-apple-system,'Segoe UI',Helvetica,sans-serif;color:#111;line-height:1.6;font-size:18px}
+.wrap{max-width:840px;margin:0 auto;padding:28px 18px 90px}
+.card{background:#fff;border-radius:12px;padding:38px 40px;margin:18px 0}
+.card.dark{background:#0F0D0C;color:#F5F1EC}
+.card.dark h2,.card.dark h1{color:#fff}
+.card.dark p{color:#d8d3cc}
+.card.dark li{border-bottom-color:#2a2724}
+.card.dark li span{color:#a9a39b}
+.kicker{font-family:monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E50914;margin-bottom:14px}
+h1{font-size:40px;line-height:1.08;letter-spacing:-.02em}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
+h3{font-size:19px;margin:22px 0 8px}
+p{margin:12px 0}
+p.lead{font-size:21px;color:#444}
+.card.dark p.lead{color:#c9c4bc}
+ul{list-style:none}
+li{padding:14px 0 14px 30px;border-bottom:1px solid #eee;position:relative}
+li:last-child{border-bottom:none}
+li:before{content:'';position:absolute;left:0;top:25px;width:14px;height:3px;background:#E50914}
+li b{display:block;font-size:19px;margin-bottom:2px}
+li span{color:#555;font-size:17px}
+ul.plain li{padding-left:24px}
+ul.plain li:before{top:24px;width:8px;height:8px;border-radius:50%}
+.prompt{background:#0F0D0C;color:#F5F1EC;padding:22px 26px;margin:16px 0;font-family:ui-monospace,Menlo,monospace;font-size:15.5px;line-height:1.6;white-space:pre-wrap;border-radius:10px}
+.card.dark .prompt{background:#1c1917}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
+th{background:#111;color:#fff;text-align:left;padding:11px 13px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
+td{padding:11px 13px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.4}
+.btn{display:inline-block;background:#E50914;color:#fff;text-decoration:none;padding:17px 38px;font-weight:700;font-size:18px;border-radius:10px;margin-top:6px}
+.hw{background:#fff;border-radius:12px;padding:34px 38px;margin:16px 0;border-left:6px solid #E50914}
+.lvl{display:inline-block;background:#111;color:#fff;font-size:12px;letter-spacing:.1em;padding:5px 12px;margin-bottom:12px;text-transform:uppercase;border-radius:4px}
+.out{background:#F5F1EC;padding:14px 18px;margin-top:16px;border-radius:8px;font-size:16.5px}
+.note{color:#777;font-size:15.5px}
+
+.quick ol{list-style:decimal;padding-left:24px}.quick li{padding:9px 0 9px 4px}.quick li:before{display:none}.pending{color:#b00020;font-weight:700}.video-slot{aspect-ratio:16/9;display:grid;place-content:center;text-align:center;border:1px dashed #777;border-radius:10px;margin-top:20px;padding:20px}.copy-status{font-size:15px;color:#555}@media(max-width:600px){.card{padding:24px 20px}h1{font-size:32px}.prompt{padding:18px;overflow-wrap:anywhere}.hw{padding:24px 20px}}
+</style><script type="module" src="lesson-page.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Caveat:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="studio.css"></head><body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small> / РИЛС ХАБ</small></a><span class="nav-note">ВАША ЛИЧНАЯ СТУДИЯ</span></header><div class="wrap"><p><a href="portal.html" style="color:#E50914">← портал</a></p><div class="card dark"><div class="kicker">Рилс Хаб · урок 1</div><h1>Наговорили и ушли</h1><p class="lead">Вы говорите в телефон. Монтирует Клод.</p><div class="video-slot" role="status"><strong>Видео урока 1</strong><p data-video-date>Видео появится 15 декабря 2026.</p><p>Пока пройдите шаги ниже.</p></div></div><section class="card"><h2>Установка архива</h2><p>Нужно: Claude Code или Codex уже установлен у вас. Архив ставится по уроку 1. В лаборатории говорим о ваших роликах: монтаж, титры, правки, двери.</p><ol><li>Скачайте архив на <a href="portal.html">портале</a> и распакуйте папку <code>reels-hub</code>.</li><li>Откройте эту папку в уже установленном Claude Code или Codex с доступом к локальным файлам.</li><li>Напишите «Старт» и следуйте инструкции из архива. После настройки переходите к дублям ниже.</li></ol></section><section class="card quick"><h2>Быстрый старт, если некогда смотреть видео</h2><ol><li>Снимите три дубля и положите в «reels-hub/input/takes».</li><li>Откройте папку в Code и отправьте первую команду ниже.</li><li>Утвердите план, получите v1 и назовите три правки.</li><li>Посмотрите v2 со звуком и проверьте титры.</li></ol></section><div class="card"><div class="kicker">На выходе</div><h2>Готовый рилс с вашим лицом из двух-трёх дублей</h2><ul><li><b>Снимите три дубля</b><span>Один и тот же текст, вертикально, свет в лицо</span></li><li><b>Положите в папку</b><span>«reels-hub», внутри папка «input/takes»</span></li><li><b>Откройте папку в Клоде</b><span>И отправьте первую команду</span></li><li><b>Посмотрите черновик</b><span>Запишите три правки словами</span></li><li><b>Заберите v2</b><span>Черновик v1 остаётся рядом</span></li></ul></div><div class="card"><h3>Первая команда</h3><div class="prompt">Собери рилс из дублей в папке «input/takes».
+Сначала расшифруй все дубли и покажи план: какую фразу из какого дубля берёшь и почему. Ничего не режь, пока я не скажу «поехали».
+Правила: первая фраза сразу по делу, паузы длиннее 0,4 секунды убрать, слова-паразиты убрать, длина до 40 секунд, титры внизу и не на лице.</div><button class="btn copy" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p></div><div class="card"><h3>Правка словами</h3><div class="prompt">Сделай версию v2, v1 не трогай.
+1. Начни с фразы «...».
+2. После слова «...» поставь стоп-кадр и титр «...».
+3. Верни дубль 2 там, где я смеюсь.
+Покажи, что изменил, одной таблицей.</div><button class="btn copy" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p></div><div class="card"><h3>Проверка перед выдачей</h3><div class="prompt">Пересмотри готовый файл по кадру в секунду. Найди: титр на лице, обрезанное слово, чёрный кадр, скачок громкости. Почини и скажи, что нашёл.</div><button class="btn copy" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p></div><div class="card dark"><div class="kicker">Если пошло не так</div><ul><li><b>Титры отстают от речи</b><span>Клоду: «сверь титры с расшифровкой по словам и сдвинь, покажи кадр до и после»</span></li><li><b>Обрезал слово</b><span>Клоду: «добавь 0,15 секунды до и после каждой фразы»</span></li><li><b>Стало скучно</b><span>Клоду: «убери всё, без чего смысл понятен, оставь 25 секунд»</span></li></ul></div><div class="hw"><div class="lvl">10 минут</div><p>Один дубль на 20 секунд. Получить v1.</p></div><div class="hw"><div class="lvl">Час</div><p>Три дубля, три правки словами, v2.</p></div><div class="hw"><div class="lvl">Выходные</div><p>Три рилса из одной темы, каждый начинается с другой фразы.</p></div></div><script>document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const text=b.previousElementSibling.textContent;const status=b.nextElementSibling;try{if(!navigator.clipboard)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(text);status.textContent='Скопировано';}catch(err){const range=document.createRange();range.selectNodeContents(b.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Текст выделен. Нажмите Cmd+C на Mac или Ctrl+C на Windows.';}});</script><nav style="max-width:880px;margin:32px auto;padding:24px"><a href="portal.html">К порталу и лаборатории</a> · <a href="urok-02.html">Следующий урок →</a></nav></body></html>
