@@ -11,3 +11,4 @@
 
 .lessons a small{display:block;margin-top:8px;font-size:14px;font-weight:400;line-height:1.45;color:var(--paper)}
 .lessons a:before{flex:none;white-space:nowrap}
+.lessons li.locked .locked-lesson{display:flex;flex-direction:column;justify-content:center;border:1px dashed var(--line);padding:24px 24px 24px 82px;border-radius:14px;height:100%;font-weight:700;opacity:.55;position:relative}.lessons li.locked .locked-lesson:before{content:'0' counter(lesson);position:absolute;left:24px;top:50%;transform:translateY(-50%);font:800 38px var(--cond);color:var(--muted)}.lessons li.locked small{display:block;margin-top:8px;font-size:14px;font-weight:400}

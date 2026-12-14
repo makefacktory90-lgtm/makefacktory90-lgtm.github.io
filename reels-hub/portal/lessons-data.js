@@ -4,10 +4,10 @@ export const SUPPORT_URL = 'https://t.me/+gVt1evf_JpYzZWM6';
 // Запасная ссылка выдаётся покупателям вместе с доступом; заполнить до продаж.
 export const BACKUP_URL = '';
 export const lessons=[
-{id:'l00',num:0,week:1,openDate:'2026-12-15',title:'Первый запуск',page:'./urok-00.html'},
-{id:'l01',num:1,week:1,openDate:'2026-12-15',title:'Наговорили и ушли',summary:'Запишите три дубля, посмотрите план и попросите о трёх правках. Получится рилс с вашим лицом.',page:'./urok-01.html'},
-{id:'l02',num:2,week:2,openDate:'2026-12-15',title:'Ваш случай как кино',summary:'Возьмём одну фразу клиента и снимем по ней сцену на пятнадцать секунд.',page:'./urok-02.html'},
-{id:'l03',num:3,week:3,openDate:'2026-12-15',title:'Мультик, где слово играет',summary:'Нарисуем героя с вашим характером и оживим слова.',page:'./urok-03.html'},
+{id:'l00',num:0,week:1,openDate:'2026-12-01',title:'Первый запуск',page:'./urok-00.html'},
+{id:'l01',num:1,week:1,openDate:'2026-12-16',title:'Наговорили и ушли',summary:'Запишите три дубля, посмотрите план и попросите о трёх правках. Получится рилс с вашим лицом.',page:'./urok-01.html'},
+{id:'l02',num:2,week:2,openDate:'2026-12-18',title:'Ваш случай как кино',summary:'Возьмём одну фразу клиента и снимем по ней сцену на пятнадцать секунд.',page:'./urok-02.html'},
+{id:'l03',num:3,week:3,openDate:'2026-12-20',title:'Мультик, где слово играет',summary:'Нарисуем героя с вашим характером и оживим слова.',page:'./urok-03.html'},
 ];
 export function isLessonOpen(l){return new URLSearchParams(location.search).has('preview')||new Date(Date.now()+108e5).toISOString().slice(0,10)>=l.openDate}
 // page:null = дверь ещё не собрана; вписать './dver-17.html', когда готова

@@ -1,4 +1,4 @@
-import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL } from './lessons-data.js';
+import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL, lessons, isLessonOpen } from './lessons-data.js';
 const gate = document.getElementById('gate');
 const app = document.getElementById('app');
 const unlock = () => { gate.hidden = true; app.hidden = false; sessionStorage.setItem('reelsHubUnlocked', 'true'); };
@@ -22,3 +22,14 @@ function configuredLink(id, url, label) {
 }
 configuredLink('support-link', SUPPORT_URL, 'Рилс Хаб: закрытый чат');
 configuredLink('backup-link', BACKUP_URL, 'Скачать с Google Диска');
+
+// Уроки открываются по датам (openDate в lessons-data.js, время московское). Закрытый урок = серая строка с датой.
+const MONTHS=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+lessons.forEach(l => {
+  if (isLessonOpen(l)) return;
+  document.querySelectorAll(`.lessons a[href="${l.page.replace('./','')}"]`).forEach(a => {
+    const [, m, d] = l.openDate.split('-').map(Number);
+    const li = a.closest('li'); li.classList.add('locked');
+    li.innerHTML = `<span class="locked-lesson">Урок ${l.num}: ${l.title}<small>Откроется ${d} ${MONTHS[m-1]}</small></span>`;
+  });
+});
