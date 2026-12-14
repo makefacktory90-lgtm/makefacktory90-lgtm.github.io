@@ -1,70 +1,41 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 2 · Ваш случай как кино</title><link rel="stylesheet" href="studio.css">
-<script type="module" src="lesson-page.js"></script>
-<style>
-.studio-nav,main{width:min(800px,calc(100% - 32px));margin:auto}
-.studio-nav>a:last-child,nav{font-weight:bold;font-size:15px}
-.intro{background:#ce1720;padding:32px;border-radius:18px;margin-bottom:18px}
-.lesson-page h1{font:850 clamp(36px,5vw,59px)/1.02 var(--body);letter-spacing:-.045em;text-transform:none;margin:16px 0}
-.intro p{font-size:19px;margin:0;line-height:1.4}
-article{border-radius:18px;background:var(--paper);color:#171513;padding:0 32px;counter-reset:step}
-section{padding:26px 0;border-bottom:1px solid #d6d0c8}
-.lesson-page h2{display:flex;align-items:baseline;gap:12px;font:750 25px/1.2 var(--body);text-transform:none;margin:0}
-h2:before{counter-increment:step;content:counter(step);font:bold 17px/32px var(--body);text-align:center;flex:none;width:32px;border-radius:50%;background:#ce1720;color:white}
-section p,details p{margin:10px 0 0}
-.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 9px 16px;background:#eae6df;border-radius:12px;margin-top:10px;line-height:1.45}
-.line span{user-select:all}
-.line button{cursor:pointer;background:#181716;color:white;font:bold 14px/1.3 var(--body);padding:12px;border:0;border-radius:9px;min-height:44px;min-width:124px}
-.line button:hover,.line button.ok{background:#bd1019}
-.example img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin:16px auto 0}
-summary{font-weight:bold;cursor:pointer;padding:15px 0}
-section details{margin-top:10px}
-section summary{padding-bottom:4px}
-details[open]{padding-bottom:16px}
-nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px 0 50px}
-@media(max-width:600px){
-main{width:calc(100% - 24px)}
-.intro{padding:22px 18px;margin-bottom:12px}
-.intro p{font-size:17px}
-article{padding:0 17px}
-section{padding:20px 0}
-.lesson-page h2{font-size:21px;gap:9px}
-.line{flex-wrap:wrap;padding:12px;gap:8px}
-.line button{margin-left:auto}
-}
-</style></head>
-<body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small>/ РИЛС ХАБ</small></a><a href="portal.html">← К урокам</a></header>
-<main><div class="intro"><div class="tag">Урок 2 · По желанию</div><h1>Ваш случай как кино</h1><p>Из одной фразы клиента вы соберёте смешную сцену на 15 секунд.</p></div>
-<article>
-<section><h2>Вспомните фразу клиента</h2><p>В чате из <a href="urok-01.html">урока 1</a> отправьте агенту этот текст. Можно заменить пример своей фразой.</p><div class="line"><span>Клиент спросил «А побыстрее можно?». Придумай три смешные сцены с этой фразой. Герой всё воспринимает всерьёз. В конце один жест без слов.</span><button type="button">Скопировать</button></div>
-</section>
-<section><h2>Выберите сцену</h2><p>Напишите агенту номер той, где вам уже смешно. Затем отправьте просьбу о трёх кадрах.</p><div class="line"><span>Раздели сцену на три кадра по пять секунд. Для каждого дай отдельно описание картинки и подсказку для видео с одним движением. Сохрани внешность героя. Реплику покажем титром.</span><button type="button">Скопировать</button></div>
-</section>
-<section><h2>Сделайте три клипа</h2><p>Картинки и видео вы создаёте сами. Сервисы могут потребовать отдельной оплаты.</p><p>Вставьте первое описание в ChatGPT и попросите нарисовать вертикальный кадр. Скачайте рисунок. Для двух других кадров прикладывайте первый как образец и сохраняйте каждый результат.</p><a class="example" href="files/screens/u2-05-svet.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-05-svet.jpg" alt="Одна героиня при разном свете. Справа под лампой в поликлинике."></a><p>В разделе видео Higgsfield найдите поле для первого кадра (Start Frame). Загрузите первый кадр, вставьте подсказку для движения и выберите 5 секунд. Повторите для остальных. Скачайте клипы и назовите их 1, 2 и 3 по порядку.</p></section>
-<section><h2>Соберите сцену</h2><div class="line"><span>Открой пустую папку для трёх клипов.</span><button type="button">Скопировать</button></div>
-<p>Перетащите туда клипы и попросите агента показать план.</p><div class="line"><span>Собери из этих клипов вертикальную сцену по нашему сценарию. Добавь реплику титром. Сначала покажи план и жди моего согласия.</span><button type="button">Скопировать</button></div>
-<p>Если порядок верный, подтвердите монтаж.</p><div class="line"><span>Поехали. Открой готовое видео.</span><button type="button">Скопировать</button></div>
-</section>
-<details><summary>Если не получилось</summary><p>Герой меняется? Приложите первый кадр к запросу в ChatGPT ещё раз.</p><div class="line"><span>Сохрани лицо и одежду героя с этой картинки. Поменяй только позу.</span><button type="button">Скопировать</button></div>
-</details></article><nav><a href="portal.html">К порталу и чату</a><a href="urok-03.html">Урок 3 по желанию →</a></nav></main>
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<link rel="stylesheet" href="studio.css"><style>
+body{margin:0;background:#090909;color:#f7f4ee;font:16px/1.32 system-ui,sans-serif}
+main{width:92%;max-width:740px;margin:auto;padding:14px 0}
+nav,.command{display:flex;align-items:center;justify-content:space-between;gap:9px}
+nav{font-size:14px}nav b{color:#ff6963}h1,h2{font-family:system-ui,sans-serif;letter-spacing:-.04em;line-height:1.12;text-transform:none;margin:0}
+h1{font-size:clamp(28px,5vw,42px);margin:16px 0 6px}p{margin:5px 0 0}
+section,details{border:1px solid #484644;border-radius:16px;padding:12px;margin:10px 0 0}
+section{background:#181818}h2{font-size:18px;margin-bottom:7px}
+.command{padding:6px 0}.command+.command{border-top:1px solid #414141}
+.command span{user-select:all}button,main summary{cursor:pointer}
+main .copy{width:121px;flex:none;height:42px;white-space:nowrap}main button{display:block;text-align:center;font:650 14px system-ui;color:#f7f4ee;background:#303030;border:none;border-radius:10px;padding:11px 10px;text-transform:none;letter-spacing:normal}
+.start button{background:#ff5553;color:#100b0b}.start .command{font-weight:650;padding-bottom:0}
+main button:hover,main button.on{background:#f7f4ee;color:#171717}
+main details>summary{padding:0;margin:0;font-weight:650;line-height:1.3}
+.demo{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;margin:13px 0}
+.demo img{display:block;width:100%;height:clamp(53px,14vw,76px);object-fit:cover;object-position:50% 24%;border-radius:8px}
+.demo img:nth-child(odd){grid-row:1}.demo img:nth-child(even){grid-row:2}
+.audio{grid-template-columns:repeat(5,minmax(0,1fr))}.play{font-size:clamp(11px,3vw,14px);padding:6px 0;height:68px;width:100%;min-width:0}.play span{display:flex;align-items:center;justify-content:center;gap:1px;height:34px;margin-bottom:5px}.play i{background:#ff625d;width:2px;border-radius:3px}
+@media(max-width:540px){main{padding:10px 0}section,details{padding:10px}main .copy{width:108px;font-size:13px;padding:0;line-height:42px}.command{font-size:15px}h1{margin-top:13px}.demo{margin:10px 0}}
+main .prep{font-size:15px;line-height:1.33;color:#dad6d0;margin:9px 0}main .prep b{color:#ff736b}main .copy,main .line button{min-height:44px}main .command span,main .line span{min-width:0}main a{color:inherit}main .command{padding:4px 0}main .demo{margin:7px 0}main .demo img{height:47px}main .line{padding:3px 0}main figure{margin:7px 0}main .maps{max-width:330px;margin:auto}main h1{margin-top:12px}main section p{margin:5px 0}main section{font-size:15px}main section .prep{margin:6px 0}main h1{font-size:clamp(26px,5vw,42px)}main h2 b{color:#ff6963}main .command{font-weight:650}main .command button{background:#f7f4ee;color:#171717}main .start button{background:#ff625d}footer{display:flex;justify-content:space-between;margin:12px 0;font-size:14px}</style><title>Урок 2 · Ваш случай как кино</title></head><body><main>
+<nav><a href="portal.html">← Все уроки</a><b>РИЛС ХАБ / 02</b></nav>
+<header><h1>Ваш случай как кино</h1><p>Одна фраза клиента, три кадра и 15 секунд кино с вашим героем.</p></header>
+<section class="start"><h2><b>1.</b> Скажите агенту</h2><p>Откройте «Мой монтажёр».</p><div class="command"><span>Сделаем героя</span><button class="copy" type="button">Скопировать</button></div>
+<p class="prep">Перед первым мультиком агент спросит про стиль и героя. Приготовьте 2-5 любимых картинок и, если хотите себя в мультике, 3-5 своих фото. Нет примеров? Выберите стиль из шести.</p>
+<p>Вы увидите карту героя, 9 эмоций, 4 формы рта, моргание и 5 секунд видео. <strong>Герой уже есть, идём дальше.</strong></p></section>
+<section><h2><b>2.</b> Расскажите, что сказал клиент</h2><div class="command"><span>Сними мой случай как кино</span><button class="copy" type="button">Скопировать</button></div><p>Выберите сцену по номеру. Агент напишет сцену и нарисует три кадра с вашим героем в вашем стиле. Сам оживит их или покажет, куда нажать.</p></section>
+<section><h2><b>3.</b> Нравится план? Дайте старт</h2><div class="command"><span>Поехали</span><button class="copy" type="button">Скопировать</button></div></section>
+<details><summary>Если не получилось</summary><p>Откройте папку монтажёра из <a href="urok-00.html">урока 0</a>. Для мастерской нужна версия 1.2.2. Если в чате нет рисования, агент даст готовый запрос для ChatGPT и откроет папку для результата.</p><div class="command"><span>Поменяй героя</span><button class="copy" type="button">Скопировать</button></div><div class="command"><span>Поменяй стиль</span><button class="copy" type="button">Скопировать</button></div></details>
+<footer><a href="urok-01.html">← Урок 1</a><a href="urok-03.html">Урок 3 →</a></footer></main>
 <script>
-for(const b of document.querySelectorAll('.line button')){
- b.setAttribute('aria-live','polite')
- b.onclick=async()=>{
-  const phrase=b.previousElementSibling
-  clearTimeout(b.timer)
-  try{
-   await navigator.clipboard.writeText(phrase.textContent)
-   b.textContent='Скопировано'
-   b.classList.add('ok')
-  }catch{
-   const range=document.createRange()
-   range.selectNodeContents(phrase)
-   const selection=getSelection()
-   selection.removeAllRanges()
-   selection.addRange(range)
-   b.textContent='Выберите «Копировать» или нажмите Ctrl+C (на Mac ⌘C)'
-  }
-  b.timer=setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},2600)
- }
-}
-</script></body></html>
+
+for(const b of document.querySelectorAll('.copy')) b.onclick=async()=>{
+ const p=b.previousElementSibling;
+ let ok=false;
+ try{await navigator.clipboard.writeText(p.textContent);ok=true}
+ catch{const r=document.createRange(),s=getSelection();r.selectNodeContents(p);s.removeAllRanges();s.addRange(r);try{ok=document.execCommand('copy')}catch{}}
+ b.textContent=ok?'Готово ✓':'Выделено';setTimeout(()=>b.textContent='Скопировать',1800)
+};
+</script><script type="module" src="lesson-page.js"></script></body></html>
