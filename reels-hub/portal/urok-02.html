@@ -1,63 +1,70 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 2: Ваш случай как кино</title><style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#EDE9E3;font-family:-apple-system,'Segoe UI',Helvetica,sans-serif;color:#111;line-height:1.6;font-size:18px}
-.wrap{max-width:840px;margin:0 auto;padding:28px 18px 90px}
-.card{background:#fff;border-radius:12px;padding:38px 40px;margin:18px 0}
-.card.dark{background:#0F0D0C;color:#F5F1EC}
-.card.dark h2,.card.dark h1{color:#fff}
-.card.dark p{color:#d8d3cc}
-.card.dark li{border-bottom-color:#2a2724}
-.card.dark li span{color:#a9a39b}
-.kicker{font-family:monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E50914;margin-bottom:14px}
-h1{font-size:40px;line-height:1.08;letter-spacing:-.02em}
-h2{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
-h3{font-size:19px;margin:22px 0 8px}
-p{margin:12px 0}
-p.lead{font-size:21px;color:#444}
-.card.dark p.lead{color:#c9c4bc}
-ul{list-style:none}
-li{padding:14px 0 14px 30px;border-bottom:1px solid #eee;position:relative}
-li:last-child{border-bottom:none}
-li:before{content:'';position:absolute;left:0;top:25px;width:14px;height:3px;background:#E50914}
-li b{display:block;font-size:19px;margin-bottom:2px}
-li span{color:#555;font-size:17px}
-ul.plain li{padding-left:24px}
-ul.plain li:before{top:24px;width:8px;height:8px;border-radius:50%}
-.prompt{background:#0F0D0C;color:#F5F1EC;padding:22px 26px;margin:16px 0;font-family:ui-monospace,Menlo,monospace;font-size:15.5px;line-height:1.6;white-space:pre-wrap;border-radius:10px}
-.card.dark .prompt{background:#1c1917}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
-th{background:#111;color:#fff;text-align:left;padding:11px 13px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
-td{padding:11px 13px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.4}
-.btn{display:inline-block;background:#E50914;color:#fff;text-decoration:none;padding:17px 38px;font-weight:700;font-size:18px;border-radius:10px;margin-top:6px}
-.hw{background:#fff;border-radius:12px;padding:34px 38px;margin:16px 0;border-left:6px solid #E50914}
-.lvl{display:inline-block;background:#111;color:#fff;font-size:12px;letter-spacing:.1em;padding:5px 12px;margin-bottom:12px;text-transform:uppercase;border-radius:4px}
-.out{background:#F5F1EC;padding:14px 18px;margin-top:16px;border-radius:8px;font-size:16.5px}
-.note{color:#777;font-size:15.5px}
-
-.quick ol{list-style:decimal;padding-left:24px}.quick li{padding:9px 0 9px 4px}.quick li:before{display:none}.pending{color:#b00020;font-weight:700}.video-slot{aspect-ratio:16/9;display:grid;place-content:center;text-align:center;border:1px dashed #777;border-radius:10px;margin-top:20px;padding:20px}.copy-status{font-size:15px;color:#555}@media(max-width:600px){.card{padding:24px 20px}h1{font-size:32px}.prompt{padding:18px;overflow-wrap:anywhere}.hw{padding:24px 20px}}
-
-.lesson-page .step{position:relative}
-.lesson-page .step .num{font-family:monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red,#E50914);margin-bottom:8px}
-.lesson-page figure.shot{margin:18px 0 6px}
-.lesson-page figure.shot a{display:block;border-radius:10px;overflow:hidden;background:#e8e4dc}
-.lesson-page figure.shot img,.lesson-page figure.shot video{display:block;width:100%;height:auto}
-.lesson-page figure.shot figcaption{font-size:15.5px;line-height:1.45;color:#45413c;margin-top:10px}
-.lesson-page .see{background:#e8e4dc;border-radius:10px;padding:14px 18px;margin:14px 0 0;font-size:16.5px;line-height:1.5}
-.lesson-page .see b,.lesson-page .see .lbl{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.lesson-page .fork{border-left:5px solid var(--red,#E50914);padding:10px 0 10px 16px;margin:14px 0 0;font-size:16.5px;line-height:1.5}
-.lesson-page .fork b{color:var(--red,#E50914)}
-.lesson-page .screencast:not(.ready),.lesson-page .video-slot:not(:has(video,iframe)){display:none}
-.lesson-page .screencast{border:2px dashed #8a847c;border-radius:12px;padding:18px 20px;margin:18px 0 6px;background:#f3efe8}
-.lesson-page .screencast .tag{display:inline-block;background:#111;color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;margin-bottom:8px}
-.lesson-page .screencast video{display:none;width:100%;border-radius:8px;margin-top:10px}
-.lesson-page .screencast video[src]{display:block}
-.lesson-page .screencast p{margin:6px 0;font-size:16px}
-.lesson-page .screencast .file{font-family:monospace;font-size:13px;color:#6b655e;overflow-wrap:anywhere}
-.lesson-page pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere}
-.lesson-page .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lesson-page .agentnote{font-size:15px;color:#6b655e;margin-top:6px}
-@media(max-width:600px){.lesson-page .two{grid-template-columns:1fr}.lesson-page .card{padding:24px 18px}}
-</style><script type="module" src="lesson-page.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Caveat:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="studio.css"></head><body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small> / РИЛС ХАБ</small></a><span class="nav-note">ВАША ЛИЧНАЯ СТУДИЯ</span></header><div class="wrap"><p><a href="portal.html">← портал</a></p><div class="card dark"><div class="kicker">Рилс Хаб · урок 2</div><h1>Ваш случай как кино</h1><p><strong>По желанию, когда соберёте первый ролик</strong></p><p class="lead">Возьмём одну фразу клиента и снимем по ней сцену на пятнадцать секунд.</p><div class="video-slot" aria-label="Место для видео урока 2"><strong>Видео урока 2</strong><p><span data-video-date>Видео появится 15 декабря 2026.</span> Пока можно пройти урок по снимкам экрана ниже.</p></div></div><section class="card"><div class="kicker">С чего начнём</div><h2>Как появилась идея</h2><p>У куклы на допросе спросили, открывала ли она программу для монтажа. «Да. Не понравилось». Это мой настоящий ответ. Я просто посадила его под лампу.</p><p>Вспомните фразу клиента. А теперь представьте, где её можно произнести с очень серьёзным лицом, чтобы зрителю стало смешно.</p><p>Здесь агент поможет со сценарием и монтажом. Картинки и видео вы сделаете сами в отдельных сервисах. Для них понадобятся свои подписки.</p></section><section class="card"><div class="kicker">Результат</div><h2>Что получится</h2><figure class="shot"><a href="files/screens/u2-01-rezultat.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-01-rezultat.jpg" alt="Два кадра готового ролика «Основной инстинкт»: следователь спрашивает про CapCut, кукла отвечает «Да. Не понравилось»" loading="lazy" width="1200"></a><figcaption>Два кадра моего ролика «Основной инстинкт». Реплика до пяти слов, лампа, серьёзные лица.</figcaption></figure><p>У вас получится сцена на 15-25 секунд. Один герой, одна реплика и жест в конце. Режим «кино» появится в дополнении к архиву. Пока покажу каждый шаг и дам готовые команды.</p></section><section class="card"><div class="kicker">Что понадобится</div><h2>Что подготовить</h2><ol style="padding-left:22px"><li style="padding:6px 0 6px 4px"><b>Агент из урока 0</b> открыт в папке reels-hub.</li><li style="padding:6px 0 6px 4px"><b>Вспомните</b> фразу клиента, от которой вы до сих пор смеётесь или плачете.</li><li style="padding:6px 0 6px 4px"><b>Выберите, где будете делать картинки и видео</b> (ChatGPT, Higgsfield, Seedance или другой сервис). Доступ оплачивается отдельно и в стоимость Рилс Хаба не входит.</li></ol></section><section class="card step"><div class="num">Шаг 1</div><h2>Где могла бы прозвучать ваша фраза?</h2><p>Скопируйте команду, подставьте свою историю и отправьте агенту.</p><pre class="prompt">Вот случай из моей практики: ...
-Придумай три мира, где эта же ситуация станет абсурдной, а играть её будут серьёзно. Для каждого: кто я, кто клиент, что происходит без слов, одна реплика до пяти слов, последний жест. Шутку не объясняй. Чужих киногероев и лица актёров не бери.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p><figure class="shot"><a href="files/screens/u2-02-tri-mira.png" target="_blank" rel="noopener"><img src="files/screens/u2-02-tri-mira.png" alt="Ответ Клода: три мира (маяк, разведка, старый замок), выделена реплика «Почему вас никто не знает?»" loading="lazy" width="1200"></a><figcaption>Вот что агент предложил для фразы «Вы же эксперт, почему вас никто не знает?». Я выделила реплику, ради которой хочется снять второй вариант.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Агент предложит три мира для вашей истории. В каждом будет реплика до пяти слов и жест в конце сцены. Выберите вариант и назовите его номер.</div><div class="fork"><b>Реплики длинные?</b> Напишите «сократи каждую реплику до пяти слов». Тогда герой успеет договорить.</div></section><section class="card step"><div class="num">Шаг 2</div><h2>Раскадровка</h2><p>Выберите мир и попросите агента показать историю в 5-7 кадрах. Пусть подпишет, что видно, кто говорит и сколько секунд длится каждый кадр.</p><figure class="shot"><a href="files/screens/u2-03-raskadrovka.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-03-raskadrovka.jpg" alt="Раскадровка сцены с морской ведьмой в поликлинике: несколько вертикальных кадров подряд" loading="lazy" width="1200"></a><figcaption>Моя раскадровка «ведьмы в поликлинике». Смотрите на неё как на комикс: понятна без звука?</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Ряд кадров, по которому понятен сюжет без слов.</div></section><section class="card step"><div class="num">Шаг 3</div><h2>Герой и место на отдельных картинках</h2><p>Если на фото за вашей спиной шкаф, нейросеть может притащить его во все сцены. Поэтому фон подготовим отдельно. А для лица я беру две свои фотографии. С одной я получалась чьей-то троюродной сестрой.</p><pre class="prompt">Фотореалистичный лист персонажа на ровном сером фоне: в полный рост, вполоборота, крупный портрет. Один и тот же человек во всех видах. Одежда слоями: ... Реквизита нет, текста нет. Выражение: усталое спокойствие.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p><figure class="shot"><a href="files/screens/u2-04-listy.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-04-listy.jpg" alt="Лист героини (ведьма в трёх видах на сером фоне) и отдельный лист места (подводная поликлиника)" loading="lazy" width="1200"></a><figcaption>Слева лист героини: три вида на сером фоне. Справа лист места без людей.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Сохраните два файла. На одном будет герой на сером фоне, на другом место съёмки без людей. Дальше покажем эти картинки нейросети как образцы.</div></section><section class="card step"><div class="num">Шаг 4</div><h2>Как свет меняет шутку</h2><p>Посмотрите на эти два кадра. Слева хоть сейчас в рекламу духов. А справа та же сцена под лампой районной поликлиники. Вот тут мне уже смешно.</p><figure class="shot"><a href="files/screens/u2-05-svet.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-05-svet.jpg" alt="Два кадра: слева бирюзовый подводный портрет, справа выделен кадр в обшарпанной кухне под лампой" loading="lazy" width="1200"></a><figcaption>Слева «реклама духов». Справа, в рамке, кадр, который пошёл в ролик.</figcaption></figure><pre class="prompt">Вертикальный кадр 9:16. Референс 1: лицо и одежда героя, только они. Референс 2: место и свет, люди оттуда не нужны.
-Камера: ... Первый кадр: ... Что происходит: ...
-Нельзя: текст, логотипы, лишние предметы, второй такой же герой.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p></section><section class="card step"><div class="num">Шаг 5</div><h2>Оживите кадры и выберите лучшие полторы секунды</h2><p>Оживите каждый кадр в сервисе для создания видео. На четыре секунды хватит одного движения и одной реплики. Посмотрите, где жест получился лучше всего, и оставьте эти полторы секунды.</p><div class="screencast" id="skrinkast-2-1"><span class="tag">Скринкаст: Ира показывает</span><p>Покажу, что написать в сервисе и как из готового клипа выбрать лучшие полторы секунды.</p><p class="note">60-90 секунд</p><video controls playsinline preload="none" data-file="files/screens/skrinkast-2-1-ozhivit-kadr.mp4"></video></div><div class="fork"><b>Лицо поплыло?</b> Уточните в промпте, что с первого фото нужно взять только лицо. Опишите щёки, подбородок и глаза. Добавьте второе фото.</div><div class="fork"><b>Руки странные?</b> Попробуйте выбрать другой отрезок клипа, где руки выглядят естественно.</div></section><section class="card step"><div class="num">Шаг 6</div><h2>Сборка сцены</h2><p>Сложите клипы в папку <b>klipy</b> внутри reels-hub и отправьте агенту команду ниже.</p><pre class="prompt">Собери сцену из клипов в папке «klipy» по сценарию. Бери лучшие 1-2 секунды каждого. Два крупных плана подряд не ставь. Титры внизу. Перед шуткой тишина. После последнего жеста сразу заставка. Сначала покажи план и жди «поехали».</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p><div class="screencast" id="skrinkast-2-2"><span class="tag">Скринкаст: Ира показывает</span><p>Покажу план сцены и то, что получилось со звуком после «поехали».</p><p class="note">60 секунд</p><video controls playsinline preload="none" data-file="files/screens/skrinkast-2-2-sborka-sceny.mp4"></video></div><div class="see"><span class="lbl">Как понять, что получилось</span>Сначала агент покажет план сцены. Когда напишете «поехали», в папке output появится MP4, как в уроке 1.</div></section><section class="card dark"><div class="kicker">Подсказки</div><h2>Если что-то пошло не так</h2><ul><li><b>Герой не успевает договорить?</b><span>Сократите реплику до пяти слов или разделите её на два кадра.</span></li><li><b>Сцена затянулась?</b><span>Напишите агенту «оставь 15 секунд, убери всё до реплики, что не двигает сюжет»</span></li><li><b>Шутка не сработала?</b><span>Посмотрите ещё раз на свет и на последний жест. Попробуйте убрать объяснение шутки и оставить только реакцию героя.</span></li></ul></section><div class="hw"><div class="lvl">10 минут</div><p>Попросите три варианта одной истории и выберите тот, который хочется снять.</p></div><div class="hw"><div class="lvl">Час</div><p>Подготовьте картинки героя и места. Сделайте первый кадр.</p></div><div class="hw"><div class="lvl">Выходные</div><p>Соберите из трёх клипов сцену на пятнадцать секунд.</p></div></div><script>document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const text=b.previousElementSibling.textContent;const status=b.nextElementSibling;try{if(!navigator.clipboard)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(text);status.textContent='Скопировано';}catch(err){const range=document.createRange();range.selectNodeContents(b.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Текст выделен. Нажмите Cmd+C на Mac или Ctrl+C на Windows.';}});</script><nav style="max-width:880px;margin:32px auto;padding:24px"><a href="portal.html">К порталу и закрытому чату</a> · <a href="urok-03.html">Следующий урок →</a></nav></body></html>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 2 · Ваш случай как кино</title><link rel="stylesheet" href="studio.css">
+<script type="module" src="lesson-page.js"></script>
+<style>
+.studio-nav,main{width:min(800px,calc(100% - 32px));margin:auto}
+.studio-nav>a:last-child,nav{font-weight:bold;font-size:15px}
+.intro{background:#ce1720;padding:32px;border-radius:18px;margin-bottom:18px}
+.lesson-page h1{font:850 clamp(36px,5vw,59px)/1.02 var(--body);letter-spacing:-.045em;text-transform:none;margin:16px 0}
+.intro p{font-size:19px;margin:0;line-height:1.4}
+article{border-radius:18px;background:var(--paper);color:#171513;padding:0 32px;counter-reset:step}
+section{padding:26px 0;border-bottom:1px solid #d6d0c8}
+.lesson-page h2{display:flex;align-items:baseline;gap:12px;font:750 25px/1.2 var(--body);text-transform:none;margin:0}
+h2:before{counter-increment:step;content:counter(step);font:bold 17px/32px var(--body);text-align:center;flex:none;width:32px;border-radius:50%;background:#ce1720;color:white}
+section p,details p{margin:10px 0 0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 9px 16px;background:#eae6df;border-radius:12px;margin-top:10px;line-height:1.45}
+.line span{user-select:all}
+.line button{cursor:pointer;background:#181716;color:white;font:bold 14px/1.3 var(--body);padding:12px;border:0;border-radius:9px;min-height:44px;min-width:124px}
+.line button:hover,.line button.ok{background:#bd1019}
+.example img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin:16px auto 0}
+summary{font-weight:bold;cursor:pointer;padding:15px 0}
+section details{margin-top:10px}
+section summary{padding-bottom:4px}
+details[open]{padding-bottom:16px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px 0 50px}
+@media(max-width:600px){
+main{width:calc(100% - 24px)}
+.intro{padding:22px 18px;margin-bottom:12px}
+.intro p{font-size:17px}
+article{padding:0 17px}
+section{padding:20px 0}
+.lesson-page h2{font-size:21px;gap:9px}
+.line{flex-wrap:wrap;padding:12px;gap:8px}
+.line button{margin-left:auto}
+}
+</style></head>
+<body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small>/ РИЛС ХАБ</small></a><a href="portal.html">← К урокам</a></header>
+<main><div class="intro"><div class="tag">Урок 2 · По желанию</div><h1>Ваш случай как кино</h1><p>Из одной фразы клиента вы соберёте смешную сцену на 15 секунд.</p></div>
+<article>
+<section><h2>Вспомните фразу клиента</h2><p>В чате из <a href="urok-01.html">урока 1</a> отправьте агенту этот текст. Можно заменить пример своей фразой.</p><div class="line"><span>Клиент спросил «А побыстрее можно?». Придумай три смешные сцены с этой фразой. Герой всё воспринимает всерьёз. В конце один жест без слов.</span><button type="button">Скопировать</button></div>
+</section>
+<section><h2>Выберите сцену</h2><p>Напишите агенту номер той, где вам уже смешно. Затем отправьте просьбу о трёх кадрах.</p><div class="line"><span>Раздели сцену на три кадра по пять секунд. Для каждого дай отдельно описание картинки и подсказку для видео с одним движением. Сохрани внешность героя. Реплику покажем титром.</span><button type="button">Скопировать</button></div>
+</section>
+<section><h2>Сделайте три клипа</h2><p>Картинки и видео вы создаёте сами. Сервисы могут потребовать отдельной оплаты.</p><p>Вставьте первое описание в ChatGPT и попросите нарисовать вертикальный кадр. Скачайте рисунок. Для двух других кадров прикладывайте первый как образец и сохраняйте каждый результат.</p><a class="example" href="files/screens/u2-05-svet.jpg" target="_blank" rel="noopener"><img src="files/screens/u2-05-svet.jpg" alt="Одна героиня при разном свете. Справа под лампой в поликлинике."></a><p>В разделе видео Higgsfield найдите поле для первого кадра (Start Frame). Загрузите первый кадр, вставьте подсказку для движения и выберите 5 секунд. Повторите для остальных. Скачайте клипы и назовите их 1, 2 и 3 по порядку.</p></section>
+<section><h2>Соберите сцену</h2><div class="line"><span>Открой пустую папку для трёх клипов.</span><button type="button">Скопировать</button></div>
+<p>Перетащите туда клипы и попросите агента показать план.</p><div class="line"><span>Собери из этих клипов вертикальную сцену по нашему сценарию. Добавь реплику титром. Сначала покажи план и жди моего согласия.</span><button type="button">Скопировать</button></div>
+<p>Если порядок верный, подтвердите монтаж.</p><div class="line"><span>Поехали. Открой готовое видео.</span><button type="button">Скопировать</button></div>
+</section>
+<details><summary>Если не получилось</summary><p>Герой меняется? Приложите первый кадр к запросу в ChatGPT ещё раз.</p><div class="line"><span>Сохрани лицо и одежду героя с этой картинки. Поменяй только позу.</span><button type="button">Скопировать</button></div>
+</details></article><nav><a href="portal.html">К порталу и чату</a><a href="urok-03.html">Урок 3 по желанию →</a></nav></main>
+<script>
+for(const b of document.querySelectorAll('.line button')){
+ b.setAttribute('aria-live','polite')
+ b.onclick=async()=>{
+  const phrase=b.previousElementSibling
+  clearTimeout(b.timer)
+  try{
+   await navigator.clipboard.writeText(phrase.textContent)
+   b.textContent='Скопировано'
+   b.classList.add('ok')
+  }catch{
+   const range=document.createRange()
+   range.selectNodeContents(phrase)
+   const selection=getSelection()
+   selection.removeAllRanges()
+   selection.addRange(range)
+   b.textContent='Выберите «Копировать» или нажмите Ctrl+C (на Mac ⌘C)'
+  }
+  b.timer=setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},2600)
+ }
+}
+</script></body></html>

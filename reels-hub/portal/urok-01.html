@@ -1,113 +1,93 @@
-<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 1: Наговорили и ушли</title><style>
-*{box-sizing:border-box;margin:0;padding:0}
-body{background:#EDE9E3;font-family:-apple-system,'Segoe UI',Helvetica,sans-serif;color:#111;line-height:1.6;font-size:18px}
-.wrap{max-width:840px;margin:0 auto;padding:28px 18px 90px}
-.card{background:#fff;border-radius:12px;padding:38px 40px;margin:18px 0}
-.card.dark{background:#0F0D0C;color:#F5F1EC}
-.card.dark h2,.card.dark h1{color:#fff}
-.card.dark p{color:#d8d3cc}
-.card.dark li{border-bottom-color:#2a2724}
-.card.dark li span{color:#a9a39b}
-.kicker{font-family:monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:#E50914;margin-bottom:14px}
-h1{font-size:40px;line-height:1.08;letter-spacing:-.02em}
-h2{font-size:27px;line-height:1.2;letter-spacing:-.01em;margin-bottom:16px}
-h3{font-size:19px;margin:22px 0 8px}
-p{margin:12px 0}
-p.lead{font-size:21px;color:#444}
-.card.dark p.lead{color:#c9c4bc}
-ul{list-style:none}
-li{padding:14px 0 14px 30px;border-bottom:1px solid #eee;position:relative}
-li:last-child{border-bottom:none}
-li:before{content:'';position:absolute;left:0;top:25px;width:14px;height:3px;background:#E50914}
-li b{display:block;font-size:19px;margin-bottom:2px}
-li span{color:#555;font-size:17px}
-ul.plain li{padding-left:24px}
-ul.plain li:before{top:24px;width:8px;height:8px;border-radius:50%}
-.prompt{background:#0F0D0C;color:#F5F1EC;padding:22px 26px;margin:16px 0;font-family:ui-monospace,Menlo,monospace;font-size:15.5px;line-height:1.6;white-space:pre-wrap;border-radius:10px}
-.card.dark .prompt{background:#1c1917}
-table{width:100%;border-collapse:collapse;margin:16px 0;font-size:16px}
-th{background:#111;color:#fff;text-align:left;padding:11px 13px;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase}
-td{padding:11px 13px;border-bottom:1px solid #eee;vertical-align:top;line-height:1.4}
-.btn{display:inline-block;background:#E50914;color:#fff;text-decoration:none;padding:17px 38px;font-weight:700;font-size:18px;border-radius:10px;margin-top:6px}
-.hw{background:#fff;border-radius:12px;padding:34px 38px;margin:16px 0;border-left:6px solid #E50914}
-.lvl{display:inline-block;background:#111;color:#fff;font-size:12px;letter-spacing:.1em;padding:5px 12px;margin-bottom:12px;text-transform:uppercase;border-radius:4px}
-.out{background:#F5F1EC;padding:14px 18px;margin-top:16px;border-radius:8px;font-size:16.5px}
-.note{color:#777;font-size:15.5px}
-
-.quick ol{list-style:decimal;padding-left:24px}.quick li{padding:9px 0 9px 4px}.quick li:before{display:none}.pending{color:#b00020;font-weight:700}.video-slot{aspect-ratio:16/9;display:grid;place-content:center;text-align:center;border:1px dashed #777;border-radius:10px;margin-top:20px;padding:20px}.copy-status{font-size:15px;color:#555}@media(max-width:600px){.card{padding:24px 20px}h1{font-size:32px}.prompt{padding:18px;overflow-wrap:anywhere}.hw{padding:24px 20px}}
-
-.lesson-page .step{position:relative}
-.lesson-page .step .num{font-family:monospace;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--red,#E50914);margin-bottom:8px}
-.lesson-page figure.shot{margin:18px 0 6px}
-.lesson-page figure.shot a{display:block;border-radius:10px;overflow:hidden;background:#e8e4dc}
-.lesson-page figure.shot img,.lesson-page figure.shot video{display:block;width:100%;height:auto}
-.lesson-page figure.shot figcaption{font-size:15.5px;line-height:1.45;color:#45413c;margin-top:10px}
-.lesson-page .see{background:#e8e4dc;border-radius:10px;padding:14px 18px;margin:14px 0 0;font-size:16.5px;line-height:1.5}
-.lesson-page .see b,.lesson-page .see .lbl{display:block;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:4px}
-.lesson-page .fork{border-left:5px solid var(--red,#E50914);padding:10px 0 10px 16px;margin:14px 0 0;font-size:16.5px;line-height:1.5}
-.lesson-page .fork b{color:var(--red,#E50914)}
-.lesson-page .screencast:not(.ready),.lesson-page .video-slot:not(:has(video,iframe)){display:none}
-.lesson-page .screencast{border:2px dashed #8a847c;border-radius:12px;padding:18px 20px;margin:18px 0 6px;background:#f3efe8}
-.lesson-page .screencast .tag{display:inline-block;background:#111;color:#fff;font-size:12px;letter-spacing:.1em;text-transform:uppercase;padding:5px 10px;border-radius:4px;margin-bottom:8px}
-.lesson-page .screencast video{display:none;width:100%;border-radius:8px;margin-top:10px}
-.lesson-page .screencast video[src]{display:block}
-.lesson-page .screencast p{margin:6px 0;font-size:16px}
-.lesson-page .screencast .file{font-family:monospace;font-size:13px;color:#6b655e;overflow-wrap:anywhere}
-.lesson-page pre.prompt{white-space:pre-wrap;overflow-wrap:anywhere}
-.lesson-page .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.lesson-page .agentnote{font-size:15px;color:#6b655e;margin-top:6px}
-@media(max-width:600px){.lesson-page .two{grid-template-columns:1fr}.lesson-page .card{padding:24px 18px}}
-</style><script type="module" src="lesson-page.js"></script><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&amp;family=Caveat:wght@500;600;700&amp;family=Manrope:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"><link rel="stylesheet" href="studio.css"></head><body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small> / РИЛС ХАБ</small></a><span class="nav-note">ВАША ЛИЧНАЯ СТУДИЯ</span></header><div class="wrap"><p><a href="portal.html">← портал</a></p><div class="card dark"><div class="kicker">Рилс Хаб · урок 1</div><h1>Наговорили и ушли</h1><p class="lead">Запишите на телефон несколько дублей. Сейчас покажу, как вместе с монтажёром выбрать лучшие фразы и собрать ролик.</p><div class="video-slot" aria-label="Место для видео урока 1"><strong>Видео урока 1</strong><p><span data-video-date>Видео появится 15 декабря 2026.</span> Пока можно пройти урок по снимкам экрана ниже.</p></div></div><section class="card"><div class="kicker">С чего начнём</div><h2>Как появилась идея</h2><p>Сорок минут, чтобы вырезать из минутного дубля все «эээ», «ну короче» и вздохи перед важной мыслью. Я считала. Потом ещё двадцать на титры, которые съезжают на подбородок.</p><p>Здесь вы записываете два-три дубля. Агент сам их послушает, выберет удачные фразы и покажет план. Монтаж начнётся, только когда вы напишете «поехали».</p><p>В первый раз заложите от 10 до 40 минут на установку программ. Сколько именно, зависит от скорости интернета. Ещё агент задаст шесть вопросов о вашем стиле. На второй ролик обычно хватает пяти минут.</p></section><section class="card" id="topic">
-<div class="kicker">До съёмки</div><h2>О чём снять первый ролик</h2>
-<p>Какой вопрос клиенты задают вам снова и снова? Если в голову приходят сразу пять, скопируйте текст и отправьте его в ChatGPT. Он поможет выбрать один.</p>
-<pre class="prompt">Помоги мне выбрать одну мысль для ролика на 30 секунд. Сначала спроси, чем я занимаюсь и что чаще всего объясняю клиентам. Дождись моего ответа.
-Выбери из ответа одну мысль, которую я успею объяснить на одном примере за 30 секунд. Сформулируй её в одном предложении. Предложи 3 варианта первой фразы. Пусть они звучат так, как я говорю с клиентом. Используй мои слова, ничего не придумывай.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p>
-<p>Прочитайте все три фразы вслух. С какой вам легче продолжить разговор, с той и начните.</p></section>
-<section class="card"><div class="kicker">Что понадобится</div><h2>Перед съёмкой</h2><ol style="padding-left:22px"><li style="padding:6px 0 6px 4px"><b>После урока 0</b> агент открывается в папке reels-hub и отвечает вам.</li><li style="padding:6px 0 6px 4px"><b>Снимите 2-3 дубля</b> одного текста. Держите телефон вертикально на уровне глаз, встаньте лицом к окну. Сбились? Ничего страшного, удачную фразу можно взять из соседнего дубля.</li><li style="padding:6px 0 6px 4px"><b>Выделите час</b> на первый ролик. Пока устанавливаются программы, можно выпить чаю. У нас с медленным интернетом на всё ушло от 40 до 60 минут.</li></ol></section><section class="card step"><div class="num">Шаг 1</div><h2>Положите дубли в папку</h2><p>Для начала перенесите видео на компьютер. Можно отправить их себе в «Избранное» в Телеграме. Откройте Телеграм на компьютере, щёлкните по видео правой кнопкой мыши и выберите «Сохранить как». С айфона на Мак удобно передать видео через AirDrop.</p><p>Откройте папку reels-hub в Finder (или Проводнике), внутри <b>input</b>, внутри <b>takes</b>. Перетащите туда свои видео. Названия любые, хоть «дубль 1 вечер».</p><div class="screencast" id="skrinkast-1-1"><span class="tag">Скринкаст: Ира показывает</span><p>Покажу, как перенести видео с телефона на компьютер и сохранить в reels-hub/input/takes.</p><p class="note">30-45 секунд</p><video controls playsinline preload="none" data-file="files/screens/skrinkast-1-1-dubli-v-papku.mp4"></video></div><div class="see"><span class="lbl">Как понять, что получилось</span>В папке input/takes лежат 2-3 ваших видео.</div><div class="fork"><b>Нет своих дублей?</b> Можно потренироваться на записях из архива. Агент сам предложит собрать из них пробный ролик. Ниже покажу, что получилось у нас.</div></section><section class="card step"><div class="num">Шаг 2</div><h2>Напишите «Старт»</h2><p>Если окно с агентом ещё открыто после урока 0, оставайтесь в нём. Если закрыли, запустите агента в папке reels-hub по шагу 4 из урока 0. Напишите одно слово и нажмите Enter.</p><figure class="shot"><a href="files/screens/u1-02-start-claude.png" target="_blank" rel="noopener"><img src="files/screens/u1-02-start-claude.png" alt="Claude Code: в строке сообщения набрано слово Старт" loading="lazy" width="1200"></a><figcaption>Claude Code.</figcaption></figure><figure class="shot"><a href="files/screens/u1-03-start-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-03-start-codex.png" alt="Codex: в строке сообщения набрано слово Старт" loading="lazy" width="1200"></a><figcaption>Вот как этот шаг выглядит в Codex.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Агент пишет «Сначала проверю, всё ли готово для монтажа» и начинает задавать вопросы «можно?». Отвечайте <b>Yes</b>, как в уроке 0, шаг 7.</div></section><section class="card step"><div class="num">Шаг 3</div><h2>Разрешите установку</h2><p>Агент проверит, что уже есть на компьютере, и подскажет, что нужно установить. Обычно нужны подходящая версия Python, программы для распознавания речи и титров, а ещё модель распознавания речи. Она занимает около 500 МБ.</p><figure class="shot"><a href="files/screens/u1-04-ustanovka-claude.png" target="_blank" rel="noopener"><img src="files/screens/u1-04-ustanovka-claude.png" alt="Claude Code перечисляет, чего не хватает, и спрашивает: Разрешите установить Python 3.11 и две программы" loading="lazy" width="1200"></a><figcaption>На нашем Маке стояла другая версия Python. Вот как Claude Code попросил разрешения установить нужную.</figcaption></figure><figure class="shot"><a href="files/screens/u1-05-ustanovka-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-05-ustanovka-codex.png" alt="Codex спрашивает: Разрешите установить эти два компонента в папку хаба" loading="lazy" width="1200"></a><figcaption>В Codex вопрос выглядит так. Если часть программ у вас уже есть, список будет короче.</figcaption></figure><p>Ответьте словами: <b>Да, разрешаю</b>. Теперь можно сделать перерыв. У нас установка занимала от 10 до 40 минут, в зависимости от скорости интернета.</p><div class="see"><span class="lbl">Как понять, что получилось</span>Агент напишет, что установил программы и проверил их на пробном видео. Затем задаст первый вопрос о вашем стиле.</div><div class="fork"><b>Агент просит вас установить Homebrew или Python?</b> Попросите его подсказать, как это сделать на вашем Маке. Напишите «Объясни по шагам, что мне сделать, одним сообщением». Если что-то не получается, отправьте агенту «Помощь» и пришлите его ответ в закрытый чат.</div><div class="fork"><b>Пишет «Проверку обновлений пока не провести»?</b> Можно продолжать. На монтаж это не влияет.</div><div class="fork"><b>Давно не появлялись новые строки?</b> Не переживайте, модель может загружаться долго. Пока внизу крутится значок и видно «esc to interrupt», всё идёт как надо. Не нажимайте Esc. Если больше часа ничего не меняется, напишите в <a href="https://t.me/+gVt1evf_JpYzZWM6">закрытом чате</a> и приложите снимок окна.</div></section><section class="card step"><div class="num">Шаг 4</div><h2>Ответьте на шесть вопросов</h2><p>Агент по очереди спросит, о чём ваш блог, какие цвета и шрифт вы любите, есть ли логотип, на каком языке и какого размера нужны титры, где вы снимаете. Можно отвечать в двух словах.</p><figure class="shot"><a href="files/screens/u1-06-anketa.png" target="_blank" rel="noopener"><img src="files/screens/u1-06-anketa.png" alt="Claude Code: установка завершена, выделен Вопрос 1: О чём ваш блог и для кого вы снимаете?" loading="lazy" width="1200"></a><figcaption>Первый вопрос. Мы ответили «Я психолог, пишу для женщин, которые выгорели на работе».</figcaption></figure><figure class="shot"><a href="files/screens/u1-07-palitra.png" target="_blank" rel="noopener"><img src="files/screens/u1-07-palitra.png" alt="Claude Code предлагает три палитры, первая выделена" loading="lazy" width="1200"></a><figcaption>Пока не выбрали цвета? Укажите номер варианта, который вам понравился. Так же можно выбрать шрифт и размер.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>После шестого ответа агент коротко повторяет ваши настройки и просит написать «Собери рилс».</div><div class="fork"><b>Не знаете, что ответить?</b> Попробуйте ответить «не знаю, предложи простой вариант». Если логотипа нет, так и напишите «без логотипа».</div><div class="fork"><b>Не хотите отвечать сейчас?</b> Напишите «пропусти вопросы». Настройки можно поменять потом словами.</div></section><section class="card step"><div class="num">Шаг 5</div><h2>«Собери рилс» и план</h2><p>Напишите <b>Собери рилс</b>. Агент запишет ваши слова текстом и покажет план. Вы увидите, откуда он взял каждую фразу, что пропустил и сколько будет длиться ролик. На этом этапе ещё можно всё поменять.</p><figure class="shot"><a href="files/screens/u1-08-plan.png" target="_blank" rel="noopener"><img src="files/screens/u1-08-plan.png" alt="План ролика в Claude Code: таблица из трёх фраз, строки 2 и 3 с соседними склейками выделены" loading="lazy" width="1200"></a><figcaption>План в Claude Code. Выделены две соседние склейки: фраза 2 и фраза 3. Здесь агент вырезал паузы между ними.</figcaption></figure><figure class="shot"><a href="files/screens/u1-09-plan-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-09-plan-codex.png" alt="План ролика в Codex: таблица фраз и строка «Если план подходит, напишите поехали» выделена" loading="lazy" width="1200"></a><figcaption>Тот же шаг в Codex. Таблица проще, смысл тот же.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Таблица фраз, список вырезанного, длина ролика и фраза «Если план подходит, напишите “поехали”».</div><div class="fork"><b>Агент сразу начал монтировать без плана?</b> Напишите «Стоп. Сначала покажи план и жди “поехали”». В архиве уже есть это правило.</div></section><section class="card step"><div class="num">Шаг 6</div><h2>Поправьте план словами</h2><p>Советую потратить полминуты на план. Сейчас можно заменить одну фразу и сразу увидеть, что получится.</p><p>Скажите монтажёру, какую фразу взять из другого дубля или где сократить титр. Ниже мой пример. Подставьте свои слова и номера дублей. Если всё нравится, пропустите этот шаг и напишите «поехали».</p><pre class="prompt">Вторую фразу возьми из дубля 2. А третий титр сделай короче: «Сколько стоит ролик?»</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p><figure class="shot"><a href="files/screens/u1-10-pravka.png" target="_blank" rel="noopener"><img src="files/screens/u1-10-pravka.png" alt="Обновлённый план в Claude Code: фраза 2 теперь из дубля 2, третий титр «Сколько стоит ролик?», строки выделены" loading="lazy" width="1200"></a><figcaption>Claude Code взял вторую фразу из другого дубля и поменял третий титр. Ещё он предупредил, что в титре теперь меньше слов, чем в записи.</figcaption></figure><figure class="shot"><a href="files/screens/u1-11-pravka-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-11-pravka-codex.png" alt="Обновлённый план в Codex: выделен титр «Сколько стоит ролик?»" loading="lazy" width="1200"></a><figcaption>Codex сделал ту же правку.</figcaption></figure><div class="see"><span class="lbl">Как понять, что получилось</span>Агент покажет новый план и снова попросит написать «поехали». Эту правку он запомнит только для текущего ролика.</div></section><section class="card step"><div class="num">Шаг 7</div><h2>«Поехали» и готовый файл</h2><p>Напишите <b>поехали</b>. Монтаж короткого ролика идёт меньше минуты. Агент сам проверит файл и покажет путь к нему.</p><div class="screencast" id="skrinkast-1-2"><span class="tag">Скринкаст: Ира показывает</span><p>Покажу, что происходит после «поехали» и как открыть MP4 в папке output и послушать звук.</p><p class="note">45-60 секунд</p><video controls playsinline preload="none" data-file="files/screens/skrinkast-1-2-poehali-i-prosmotr.mp4"></video></div><figure class="shot"><a href="files/screens/u1-12-gotovo-claude.png" target="_blank" rel="noopener"><img src="files/screens/u1-12-gotovo-claude.png" alt="Claude Code: «Пробный ролик готов», выделена строка с путём к reel.mp4" loading="lazy" width="1200"></a><figcaption>Claude Code: строка <b>Ролик:</b> с путём к файлу. В папке output появилась новая папка с датой.</figcaption></figure><figure class="shot"><a href="files/screens/u1-13-gotovo-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-13-gotovo-codex.png" alt="Codex: «Готово: скачать ролик, 7 секунд», выделено" loading="lazy" width="1200"></a><figcaption>Codex: путь к ролику в первой строке.</figcaption></figure><p>В ответе агента есть путь к ролику. На Маке откройте в Finder папку reels-hub, затем <b>output</b>. Выберите папку с сегодняшней датой и найдите в ней <b>reel.mp4</b>. Дважды щёлкните по файлу и включите звук.</p><div class="see"><span class="lbl">Как понять, что получилось</span>Вертикальное видео со звуком и титрами. Агент просит проверить на слух две склейки и оценить ролик от 1 до 5.</div><div class="fork"><b>Не находите файл?</b> Напишите агенту «Открой папку с роликом». Он откроет её сам.</div><div class="fork"><b>Слово обрезано или титр отстаёт?</b> Сейчас поправим. Переходите к шагу 8.</div></section><section class="card step"><div class="num">Шаг 8</div><h2>Правка готового ролика</h2><p>Посмотрите ролик со звуком. Если хочется что-то изменить, начните со слова «Правка». Вот пример одной короткой просьбы. <b>Правка: в начале обрезано слово, верни его</b>. Агент сделает новую версию, старая останется рядом.</p><p><a href="#edits">Словарь правок</a> поможет подобрать слова. Если правок несколько, удобно списком, как в шаблоне ниже. Многоточия замените своими словами.</p><pre class="prompt">Правка: сделай версию v2, v1 не трогай.
-1. Начни с фразы «...».
-2. Верни дубль 2 там, где я смеюсь.
-3. Добавь 0,15 секунды до и после каждой фразы.
-Покажи, что изменил, одной таблицей.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p><div class="screencast" id="skrinkast-1-3"><span class="tag">Скринкаст: Ира показывает</span><p>Покажу подряд две версии, v1 и v2. Сравним, что изменилось после одной просьбы.</p><p class="note">60 секунд</p><video controls playsinline preload="none" data-file="files/screens/skrinkast-1-3-pravka-v2.mp4"></video></div><div class="see"><span class="lbl">Как понять, что получилось</span>Сначала вы увидите обновлённый план. После «поехали» в output появится новая папка. Первая версия сохранится.</div></section><section class="card step quick" id="publish">
-<div class="num">Шаг 9</div><h2>Как перенести ролик на телефон и опубликовать</h2>
-<ol>
-<li><b>Найдите готовый ролик.</b>В папке <strong>reels-hub</strong> откройте <strong>output</strong>. Внутри выберите папку с датой и временем нужной версии. Откройте <strong>reel.mp4</strong> и проверьте, что это тот самый ролик.</li>
-<li><b>Отправьте его себе.</b>На Windows или Mac откройте в Телеграме «Избранное». Перетащите туда reel.mp4 и отправьте как файл. С Mac на iPhone можно и через AirDrop. В Finder нажмите на файл правой кнопкой мыши, выберите «Поделиться», затем AirDrop и свой iPhone.</li>
-<li><b>Сохраните видео на телефоне.</b>Откройте «Избранное», скачайте файл и откройте его. На iPhone нажмите «Поделиться» и «Сохранить видео». На Android нажмите на три точки и выберите «Сохранить в галерею». После AirDrop сначала загляните в «Фото». Если ролик попал в «Файлы», сохраните его через «Поделиться».</li>
-<li><b>Опубликуйте ролик.</b>В Instagram нажмите «+», выберите Reels и откройте ролик из галереи. Нажмите «Далее», затем «Изменить обложку». Проведите пальцем по полоске кадров и выберите кадр, где хорошо видно лицо. Нажмите «Готово», затем «Поделиться».</li>
-</ol>
-<div class="see"><span class="lbl">Как понять, что получилось</span>В галерее телефона есть видео со звуком. В профиле Instagram на вкладке Reels видна выбранная обложка. Нажмите на неё, чтобы посмотреть свой первый ролик.</div>
-<div class="fork"><b>Видео в Телеграме сжалось?</b> Отправьте исходный reel.mp4 ещё раз. Выберите «Отправить как файл» вместо отправки как видео. Сохраните новую копию на телефон и выберите её в Instagram.</div>
+<!DOCTYPE html><html lang="ru"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>Урок 1 · Наговорили и ушли</title><link rel="stylesheet" href="studio.css">
+<script type="module" src="lesson-page.js"></script>
+<style>
+.studio-nav,main{width:min(800px,calc(100% - 32px));margin:auto}
+.studio-nav>a:last-child,nav{font-weight:bold;font-size:15px}
+.intro{background:#ce1720;padding:32px;border-radius:18px;margin-bottom:18px}
+.lesson-page h1{font:850 clamp(36px,5vw,59px)/1.02 var(--body);letter-spacing:-.045em;text-transform:none;margin:16px 0}
+.intro p{font-size:19px;margin:0;line-height:1.4}
+article{border-radius:18px;background:var(--paper);color:#171513;padding:0 32px;counter-reset:step}
+section{padding:26px 0;border-bottom:1px solid #d6d0c8}
+.lesson-page h2{display:flex;align-items:baseline;gap:12px;font:750 25px/1.2 var(--body);text-transform:none;margin:0}
+h2:before{counter-increment:step;content:counter(step);font:bold 17px/32px var(--body);text-align:center;flex:none;width:32px;border-radius:50%;background:#ce1720;color:white}
+section p,details p{margin:10px 0 0}
+.line{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 10px 9px 16px;background:#eae6df;border-radius:12px;margin-top:10px;line-height:1.45}
+.line span{user-select:all}
+.line button{cursor:pointer;background:#181716;color:white;font:bold 14px/1.3 var(--body);padding:12px;border:0;border-radius:9px;min-height:44px;min-width:124px}
+.line button:hover,.line button.ok{background:#bd1019}
+.example img{display:block;width:100%;max-height:300px;object-fit:contain;border-radius:10px;margin:16px auto 0}
+summary{font-weight:bold;cursor:pointer;padding:15px 0}
+section details{margin-top:10px}
+section summary{padding-bottom:4px}
+details[open]{padding-bottom:16px}
+nav{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding:25px 0 50px}
+@media(max-width:600px){
+main{width:calc(100% - 24px)}
+.intro{padding:22px 18px;margin-bottom:12px}
+.intro p{font-size:17px}
+article{padding:0 17px}
+section{padding:20px 0}
+.lesson-page h2{font-size:21px;gap:9px}
+.line{flex-wrap:wrap;padding:12px;gap:8px}
+.line button{margin-left:auto}
+}
+</style></head>
+<body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small>/ РИЛС ХАБ</small></a><a href="portal.html">← К урокам</a></header>
+<main><div class="intro"><div class="tag">Урок 1</div><h1>Наговорили и ушли</h1><p>У вас в телефоне будет рилс с вашим голосом и титрами.</p></div>
+<article>
+<section><h2>Снимите 2-3 дубля</h2><p>Поставьте телефон вертикально на уровне глаз. Два-три раза ответьте на один вопрос клиента. Сбились? Продолжайте. Удачную фразу можно взять из другого дубля.</p></section>
+<section><h2>Передайте записи агенту</h2><p>На компьютере откройте чат с агентом из <a href="urok-00.html">урока 0</a>. Нажмите «Скопировать», вставьте фразу в чат и отправьте.</p><div class="line"><span>Открой папку input/takes для моих дублей.</span><button type="button">Скопировать</button></div>
+<p>Отправьте видео себе в «Избранное» в Телеграме. На компьютере скачайте их и перетащите в открытую папку. Отправьте агенту следующую фразу.</p><div class="line"><span>Собери рилс</span><button type="button">Скопировать</button></div>
 </section>
-<section class="card dark"><div class="kicker">Подсказки</div><h2>Если что-то пошло не так</h2><ul><li><b>Титры отстают от речи</b><span>Напишите агенту «сверь титры с расшифровкой по словам и сдвинь, покажи кадр до и после»</span></li><li><b>Не слышно конца слова</b><span>Напишите агенту «добавь 0,15 секунды до и после каждой фразы»</span></li><li><b>Хочется покороче</b><span>Напишите агенту «убери всё, без чего смысл понятен, оставь 25 секунд»</span></li><li><b>Не знаете, с чего начать?</b><span>Напишите агенту «Помощь». Он коротко опишет, что вы делали, где возникла ошибка и какая у вас система. Пришлите его ответ в закрытый чат.</span></li></ul></section><section class="card"><div class="kicker">Команда про запас</div><h2>Как проверить готовый ролик</h2><pre class="prompt">Пересмотри готовый файл по кадру в секунду. Найди: титр на лице, обрезанное слово, чёрный кадр, скачок громкости. Почини и скажи, что нашёл.</pre><button class="btn copy" type="button" style="border:0;font-size:15px;padding:11px 20px;cursor:pointer">Скопировать</button><p class="copy-status" role="status" aria-live="polite"></p></section><div class="hw"><div class="lvl">10 минут</div><p>Запишите один дубль на 20 секунд и соберите первую версию, v1.</p></div><div class="hw"><div class="lvl">Час</div><p>Запишите три дубля и попросите о трёх правках. Посмотрите, как изменилась вторая версия, v2.</p></div><div class="hw"><div class="lvl">Выходные</div><p>Соберите три рилса на одну тему. Попробуйте начать каждый с другой фразы.</p></div><section class="card" id="edits">
-<div class="kicker">Ира&amp;AI · 20 фраз</div><h2>Словарь правок</h2>
-<p>Выберите фразу и напишите её монтажёру. Например, «Правка: начни с фразы про цену». Вместо цены подставьте свою тему. Посмотрите новый план и, если всё подходит, ответьте «поехали».</p>
-<h3>Длина и темп</h3><ul>
-<li><b>«Короче»</b><span>Уберёт повторы и оставит главное.</span></li>
-<li><b>«Живее»</b><span>Подберёт более бодрое начало из ваших дублей и сократит заминки.</span></li>
-<li><b>«Убери паузы ещё жёстче»</b><span>Подрежет тишину между фразами, сохранив паузы, от которых зависит смысл.</span></li>
-<li><b>«Оставь паузу перед шуткой»</b><span>Сохранит паузу, которую вы сделали при записи.</span></li>
-</ul>
-<h3>Дубли</h3><ul>
-<li><b>«Верни второй дубль там, где я смеюсь»</b><span>Возьмёт этот фрагмент из второй записи. Остальные фразы оставит на месте.</span></li>
-<li><b>«Начни с фразы про цену»</b><span>Найдёт ваши слова о цене и поставит их в начало.</span></li>
-<li><b>«Убери первую фразу»</b><span>Начнёт ролик со следующей реплики.</span></li>
-<li><b>«В конце возьми дубль, где я смотрю в камеру»</b><span>Сравнит кадры в конце записей и выберет подходящий вариант.</span></li>
-</ul>
-<h3>Титры</h3><ul>
-<li><b>«Титр крупнее»</b><span>Увеличит размер букв во всём ролике.</span></li>
-<li><b>«Титр в два такта: сначала «Верни», потом «кота»»</b><span>Если вы сказали «Верни кота», сначала покажет «Верни», а потом добавит «кота».</span></li>
-<li><b>«Придержи последнее слово»</b><span>Покажет его в титре только в тот момент, когда вы его произнесёте. Голос прозвучит как обычно.</span></li>
-<li><b>«Выдели фразу про цену жёлтым»</b><span>Изменит цвет букв только на этой фразе.</span></li>
-</ul>
-<h3>Картинка</h3><p>Хотите добавить фото или рисунок? Положите файл PNG или JPEG в <b>input/images</b> и напишите монтажёру имя файла.</p><ul>
-<li><b>«Приблизь на этой фразе»</b><span>Плавно увеличит центр кадра. Подскажите, на каких словах это сделать.</span></li>
-<li><b>«Убери приближение в конце»</b><span>Вернёт обычный размер кадра в финале.</span></li>
-<li><b>«Покажи моё фото вместо меня на словах «вот результат»»</b><span>На время фразы зритель увидит фотографию и продолжит слышать ваш голос.</span></li>
-<li><b>«Добавь мой рисунок в угол в начале»</b><span>Покажет рисунок справа внизу поверх видео до конца первой фразы.</span></li>
-<li><b>«Верни картинку из начала крупнее»</b><span>Снова покажет в углу тот же рисунок, теперь крупнее. Укажите, на какой фразе его вернуть.</span></li>
-</ul>
-<h3>Ваши правила</h3><ul>
-<li><b>«Запомни это как моё правило. Всегда оставляй паузу перед шуткой»</b><span>Запишет пожелание и учтёт его в следующих роликах.</span></li>
-<li><b>«Правка только здесь: сделай титры белыми»</b><span>Изменит цвет текста только в этом ролике.</span></li>
-<li><b>«Отмени правило про паузу перед шуткой»</b><span>В следующих роликах монтажёр больше не будет делать такую паузу по умолчанию.</span></li>
-</ul><p><a href="#publish">К шагу 9. Как опубликовать ролик</a></p></section></div><script>document.querySelectorAll('.copy').forEach(b=>b.onclick=async()=>{const text=b.previousElementSibling.textContent;const status=b.nextElementSibling;try{if(!navigator.clipboard)throw new Error('clipboard unavailable');await navigator.clipboard.writeText(text);status.textContent='Скопировано';}catch(err){const range=document.createRange();range.selectNodeContents(b.previousElementSibling);const selection=window.getSelection();selection.removeAllRanges();selection.addRange(range);status.textContent='Текст выделен. Нажмите Cmd+C на Mac или Ctrl+C на Windows.';}});</script><nav style="max-width:880px;margin:32px auto;padding:24px"><a href="portal.html">К порталу и закрытому чату</a> · <a href="urok-02.html">Следующий урок →</a></nav></body></html>
+<section><h2>Посмотрите план</h2><p>Прочитайте фразы по порядку. Нравится, с чего начинается ролик? Всё важное осталось?</p><a class="example" href="files/screens/u1-09-plan-codex.png" target="_blank" rel="noopener"><img src="files/screens/u1-09-plan-codex.png" alt="Пример плана в Codex. Слева фразы, справа дубли."></a><p>Если хочется что-то поменять, напишите об этом в чате. Когда план понравится, дайте согласие.</p><div class="line"><span>Поехали</span><button type="button">Скопировать</button></div>
+</section>
+<section><h2>Посмотрите ролик со звуком</h2><p>Дождитесь сообщения, что ролик готов. Затем попросите агента открыть его.</p><div class="line"><span>Открой готовый ролик.</span><button type="button">Скопировать</button></div>
+<p>Если хочется что-то поправить, скажите своими словами или выберите одну фразу.</p><div class="line"><span>Короче</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Убери первую фразу</span><button type="button">Скопировать</button></div>
+<div class="line"><span>В конце возьми дубль, где я смотрю в камеру</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Титр крупнее</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Убери приближение в конце</span><button type="button">Скопировать</button></div>
+<details><summary>Ещё фразы для правок</summary><div class="line"><span>Живее</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Убери паузы ещё жёстче</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Оставь паузу перед шуткой</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Верни второй дубль там, где я смеюсь</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Начни с фразы про цену</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Покажи «Верни», а потом добавь «кота»</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Придержи последнее слово до момента, когда я его скажу</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Выдели фразу про цену жёлтым</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Приблизь меня на словах «вот результат»</span><button type="button">Скопировать</button></div>
+<p>Для правок с картинкой сначала попросите агента открыть папку для неё и положите туда фото или рисунок.</p><div class="line"><span>Покажи моё фото вместо меня на словах «вот результат»</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Добавь мой рисунок в угол в начале</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Верни картинку из начала крупнее в конце</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Запомни моё правило. Всегда оставляй паузу перед шуткой</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Только в этом ролике сделай титры белыми</span><button type="button">Скопировать</button></div>
+<div class="line"><span>Отмени правило про паузу перед шуткой</span><button type="button">Скопировать</button></div>
+</details><p>После правки проверьте новый план и снова отправьте «Поехали».</p></section>
+<section><h2>Сохраните рилс на телефон</h2><div class="line"><span>Покажи последнюю версию ролика в папке.</span><button type="button">Скопировать</button></div>
+<p>Перетащите ролик в «Избранное» в Телеграме и отправьте как файл. На телефоне откройте видео и в меню выберите «Сохранить в галерею» или «Сохранить видео».</p></section>
+<details><summary>Если не получилось</summary><p>Агент не видит видео?</p><div class="line"><span>Проверь, видишь ли ты мои дубли в input/takes. Если нет, открой нужную папку.</span><button type="button">Скопировать</button></div>
+<p>Если Хаб ещё не настроен, отправьте фразу ниже. Прочитайте, что агент предлагает установить. Если согласны, разрешите установку. Затем повторите «Собери рилс».</p><div class="line"><span>Старт</span><button type="button">Скопировать</button></div>
+<p>Не получили план?</p><div class="line"><span>Стоп. Покажи план и дождись моего «поехали».</span><button type="button">Скопировать</button></div>
+</details></article><nav><a href="portal.html">К порталу и чату</a><a href="urok-02.html">Урок 2 по желанию →</a></nav></main>
+<script>
+for(const b of document.querySelectorAll('.line button')){
+ b.setAttribute('aria-live','polite')
+ b.onclick=async()=>{
+  const phrase=b.previousElementSibling
+  clearTimeout(b.timer)
+  try{
+   await navigator.clipboard.writeText(phrase.textContent)
+   b.textContent='Скопировано'
+   b.classList.add('ok')
+  }catch{
+   const range=document.createRange()
+   range.selectNodeContents(phrase)
+   const selection=getSelection()
+   selection.removeAllRanges()
+   selection.addRange(range)
+   b.textContent='Выберите «Копировать» или нажмите Ctrl+C (на Mac ⌘C)'
+  }
+  b.timer=setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},2600)
+ }
+}
+</script></body></html>
