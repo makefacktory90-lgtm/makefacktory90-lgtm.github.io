@@ -20,5 +20,5 @@ function configuredLink(id, url, label) {
     link.id = id; link.href = parsed.href; link.textContent = label; old.replaceWith(link);
   } catch (_) {}
 }
-configuredLink('support-link', SUPPORT_URL, 'Рилс Хаб: лаборатория');
+configuredLink('support-link', SUPPORT_URL, 'Рилс Хаб: закрытый чат');
 configuredLink('backup-link', BACKUP_URL, 'Скачать с Google Диска');
