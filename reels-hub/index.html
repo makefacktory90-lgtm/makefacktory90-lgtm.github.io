@@ -169,7 +169,7 @@ const TG_URL = "https://t.me/ira_and_ai";
 <script>
 function updatePricing(now = new Date()) {
   const day = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
-  const start = new Date(2026, 11, 15).getTime();
+  const start = new Date(2026, 11, 14).getTime();
   const closed = day >= new Date(2027, 0, 1).getTime();
   const step = closed ? 2 : day >= new Date(2026, 11, 22).getTime() ? 1 : 0;
   const prices = ['5 500 ₽', '7 700 ₽', 'Продажи закрыты'];
