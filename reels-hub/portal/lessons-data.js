@@ -9,10 +9,13 @@ export const lessons=[
 {id:'l02',num:2,week:2,openDate:'2026-12-01',title:'Ваш случай как кино',summary:'Возьмём одну фразу клиента и снимем по ней сцену на пятнадцать секунд.',page:'./urok-02.html'},
 {id:'l03',num:3,week:3,openDate:'2026-12-01',title:'Мультик, где слово играет',summary:'Нарисуем героя с вашим характером и оживим слова.',page:'./urok-03.html'},
 ];
-export function isLessonOpen(l){return new URLSearchParams(location.search).has('preview')||new Date(Date.now()+108e5).toISOString().slice(0,10)>=l.openDate}
+export function isOpenByDate(item) {
+  return new Date(Date.now() + 3 * 3600000).toISOString().slice(0, 10) >= item.openDate;
+}
+export function isLessonOpen(l){return new URLSearchParams(location.search).has('preview')||isOpenByDate(l)}
 // page:null = дверь ещё не собрана; вписать './dver-17.html', когда готова
 export const doors=[
-{num:1,openDate:'2026-12-17',day:'17 декабря',title:'Звук',summary:'Послушаем, как меняют сцену шлепок, лязг, стук печати и пауза.',page:null},
+{num:1,openDate:'2026-12-17',day:'17 декабря',title:'Звук',summary:'Послушаем, как меняют сцену шлепок, лязг, стук печати и пауза.',page:'./dver-01.html'},
 {num:2,openDate:'2026-12-19',day:'19 декабря',title:'День ваших вопросов',summary:'Собираем, где вы застряли, и отвечаем в закрытом чате.',page:null},
 {num:3,openDate:'2026-12-22',day:'22 декабря',title:'Режиссёр',summary:'Клод прочитает ваш сценарий и подскажет, что можно убрать.',page:null},
 {num:4,openDate:'2026-12-24',day:'24 декабря',title:'Разбор ваших роликов',summary:'Присылаете ролик в чат, Ира даёт правки.',page:null},

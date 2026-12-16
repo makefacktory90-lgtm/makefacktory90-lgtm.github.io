@@ -1,6 +1,13 @@
-import { VIDEO_DATE, lessons, isLessonOpen } from './lessons-data.js';
-{ const here = location.pathname.split('/').pop(); const l = lessons.find(x => x.page.replace('./','') === here); if (l && !isLessonOpen(l)) location.replace('portal.html'); }
-if (sessionStorage.getItem('reelsHubUnlocked') !== 'true') location.replace('portal.html');
+import { VIDEO_DATE, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js';
+const here = './' + location.pathname.split('/').pop();
+const lesson = lessons.find(item => item.page === here);
+const door = doors.find(item => item.page === here);
+if (sessionStorage.getItem('reelsHubUnlocked') !== 'true' ||
+    (lesson && !isLessonOpen(lesson)) || (door && !isOpenByDate(door))) {
+  location.replace('portal.html');
+} else if (door) {
+  document.body.hidden = false;
+}
 document.querySelectorAll('[data-video-date]').forEach(el => { el.textContent = `Видео появится ${VIDEO_DATE}.`; });
 // Скринкасты: файл кладётся в files/screens/ под именем из data-file, и видео само появляется на месте плашки.
 document.querySelectorAll('video[data-file]').forEach(v => {

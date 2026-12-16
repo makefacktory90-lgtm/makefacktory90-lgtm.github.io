@@ -1,4 +1,4 @@
-import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL, lessons, isLessonOpen } from './lessons-data.js';
+import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js';
 const gate = document.getElementById('gate');
 const app = document.getElementById('app');
 const unlock = () => { gate.hidden = true; app.hidden = false; sessionStorage.setItem('reelsHubUnlocked', 'true'); };
@@ -32,4 +32,15 @@ lessons.forEach(l => {
     const li = a.closest('li'); li.classList.add('locked');
     li.innerHTML = `<span class="locked-lesson">Урок ${l.num}: ${l.title}<small>Откроется ${d} ${MONTHS[m-1]}</small></span>`;
   });
+});
+
+doors.forEach(door => {
+  const card = document.querySelector(`[data-door="${door.num}"]`);
+  if (!card || !door.page || !isOpenByDate(door)) return;
+  const link = document.createElement('a');
+  link.className = card.className;
+  link.href = door.page;
+  link.append(...card.childNodes);
+  link.querySelector('span').textContent = 'Открыть дверь →';
+  card.replaceWith(link);
 });
