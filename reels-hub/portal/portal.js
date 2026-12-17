@@ -38,7 +38,7 @@ doors.forEach(door => {
   const card = document.querySelector(`[data-door="${door.num}"]`);
   if (!card || !door.page || !isOpenByDate(door)) return;
   const link = document.createElement('a');
-  link.className = card.className;
+  link.className = card.className + ' door-open';
   link.href = door.page;
   link.append(...card.childNodes);
   link.querySelector('span').textContent = 'Открыть дверь →';

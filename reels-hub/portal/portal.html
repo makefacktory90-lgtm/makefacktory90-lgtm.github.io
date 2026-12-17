@@ -28,6 +28,10 @@
 .first p {max-width:68ch}
 #app .door span {color:#504945}
 #app .door b {color:#bc161d}
+#app .door:not(.door-open) {opacity:.45}
+#app .door.door-open {background:#bc161d;border-color:#bc161d;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #bc161d55}
+#app .door.door-open b,#app .door.door-open span,#app .door.door-open strong {color:#fff}
+#app .door.door-open span {font-weight:700;font-size:14px}
 #support {justify-content:space-between;margin-top:24px}
 #support a {color:var(--paper);font-weight:700}
 @media(max-width:800px){
