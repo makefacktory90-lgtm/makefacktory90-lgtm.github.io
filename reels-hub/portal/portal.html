@@ -32,7 +32,7 @@
 #app a.door {background:#bc161d;border-color:#bc161d;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #bc161d55}
 #app a.door b,#app a.door span,#app a.door strong {color:#fff}
 #app a.door span {font-weight:700;font-size:14px}
-#support {justify-content:space-between;margin-top:24px}
+#support {justify-content:space-between;margin-top:24px;flex-direction:column;align-items:stretch}
 #support a {color:var(--paper);font-weight:700}
 @media(max-width:800px){
   #app .steps {grid-template-columns:1fr}
@@ -50,6 +50,7 @@
   #support {gap:8px;font-size:14px}
   #lock-button {padding:10px 14px}
 }
+.chat-big{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;width:100%;box-sizing:border-box;margin:22px 0;padding:22px 18px;min-height:96px;background:#2AABEE;color:#fff!important;border-radius:18px;font:800 26px/1.2 var(--body);text-decoration:none;box-shadow:0 0 0 4px #2AABEE55}.chat-big small{display:block;font:600 15px/1.3 var(--body);opacity:.9;margin-top:6px}.chat-big:hover{background:#1d97d6}@media(max-width:650px){.chat-big{font-size:20px;min-height:84px;padding:18px 14px}.chat-big small{font-size:13px}}
 </style>
 <body class="portal-page">
 <header class="studio-nav">
@@ -88,6 +89,7 @@
     <p id="backup-note"><span>Не скачивается? Напишите в <a href="#support">закрытый чат</a>.</span><a id="backup-link" hidden>Запасная ссылка</a></p>
     <span data-video-date hidden></span>
   </div>
+  <a class="chat-big" href="https://t.me/+gVt1evf_JpYzZWM6" target="_blank" rel="noopener">✈ Закрытый чат хаба в Телеграме<small>вопросы, разборы, новые двери: заходите сейчас</small></a>
 
   <section>
     <h2>Три шага</h2>
@@ -129,7 +131,7 @@
     <div class="door"><b>26.12</b><strong>Ваш герой и пакет v2</strong><span>Откроется 26 декабря</span></div></div>
   </section>
   <footer id="support">
-    <a id="support-link" href="https://t.me/+gVt1evf_JpYzZWM6">Закрытый чат</a>
+    <a id="support-link" class="chat-big" href="https://t.me/+gVt1evf_JpYzZWM6" target="_blank" rel="noopener">Закрытый чат</a>
     <button id="lock-button" type="button">Выйти</button>
   </footer>
 </main>
