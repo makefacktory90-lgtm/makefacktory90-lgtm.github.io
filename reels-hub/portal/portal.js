@@ -17,10 +17,10 @@ document.querySelectorAll('[data-video-date]').forEach(el => { el.textContent = 
 function configuredLink(id, url, label) {
   try { const parsed = new URL(url); if (parsed.protocol !== 'https:') return;
     const old = document.getElementById(id); const link = document.createElement('a');
-    link.id = id; link.href = parsed.href; link.textContent = label; old.replaceWith(link);
+    link.id = id; link.className = old.className; link.target = old.target; link.rel = old.rel; link.href = parsed.href; link.textContent = label; old.replaceWith(link);
   } catch (_) {}
 }
-configuredLink('support-link', SUPPORT_URL, 'Рилс Хаб: закрытый чат');
+configuredLink('support-link', SUPPORT_URL, '✈ Закрытый чат хаба в Телеграме');
 configuredLink('backup-link', BACKUP_URL, 'Скачать с Google Диска');
 
 // Уроки открываются по датам (openDate в lessons-data.js, время московское). Закрытый урок = серая строка с датой.
