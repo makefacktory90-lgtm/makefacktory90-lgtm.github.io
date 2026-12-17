@@ -28,10 +28,10 @@
 .first p {max-width:68ch}
 #app .door span {color:#504945}
 #app .door b {color:#bc161d}
-#app .door:not(.door-open) {opacity:.45}
-#app .door.door-open {background:#bc161d;border-color:#bc161d;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #bc161d55}
-#app .door.door-open b,#app .door.door-open span,#app .door.door-open strong {color:#fff}
-#app .door.door-open span {font-weight:700;font-size:14px}
+#app div.door {opacity:.45}
+#app a.door {background:#bc161d;border-color:#bc161d;color:#fff;text-decoration:none;box-shadow:0 0 0 3px #bc161d55}
+#app a.door b,#app a.door span,#app a.door strong {color:#fff}
+#app a.door span {font-weight:700;font-size:14px}
 #support {justify-content:space-between;margin-top:24px}
 #support a {color:var(--paper);font-weight:700}
 @media(max-width:800px){
@@ -133,7 +133,7 @@
     <button id="lock-button" type="button">Выйти</button>
   </footer>
 </main>
-<script type="module" src="portal.js"></script>
+<script type="module" src="portal.js?v=20261217"></script>
 <script type="module">
   const backup = document.querySelector('#backup-link[href]');
   if (backup) backup.textContent = 'Запасная ссылка';

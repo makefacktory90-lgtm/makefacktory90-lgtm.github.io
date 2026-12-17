@@ -1,4 +1,4 @@
-import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js';
+import { PORTAL_PASSWORD, VIDEO_DATE, SUPPORT_URL, BACKUP_URL, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js?v=20261217';
 const gate = document.getElementById('gate');
 const app = document.getElementById('app');
 const unlock = () => { gate.hidden = true; app.hidden = false; sessionStorage.setItem('reelsHubUnlocked', 'true'); };
