@@ -30,22 +30,34 @@ main details{padding:13px}main details>summary{margin:0;line-height:1.4}main sec
 strong{white-space:nowrap}details strong{white-space:normal}main section:first-of-type .action{padding-inline:20px}main>p strong{white-space:normal}
 main{padding:10px 0}header{padding:12px 0 2px}section,details{margin:8px 0;padding:12px}section h2{font-size:20px;line-height:1.2}body{font-size:17px;line-height:1.36}h1{font-size:clamp(28px,5vw,42px)}@media(max-width:540px){body{font-size:16px}section h2{font-size:18px}section,details{padding:10px}.action{margin-top:7px;padding:10px}footer a{font-size:14px}}
 .row{flex-wrap:wrap}#phrase{font-size:16px;white-space:normal;line-height:1.45;padding:12px}#status{display:block;margin-top:6px}
+#resume{border-color:#ff625d;scroll-margin-top:14px}#resume:target{box-shadow:0 0 0 2px #ff625d}#resume strong{white-space:normal}.resume-link{color:#ff9189;font-weight:700;text-decoration:underline;text-underline-offset:3px}#resume-phrase{user-select:all;overflow-wrap:anywhere}#resume-status{display:block;margin-top:6px}#copy-resume{max-width:100%;white-space:normal;line-height:1.25}
 </style></head>
 <body><main>
 <nav><a href="portal.html">← Все уроки</a><b>РИЛС ХАБ / 00</b></nav>
 <header><h1>Установите Рилс Хаб</h1>
-<a class="action" href="https://learn.chatgpt.com/docs/app#getting-started" target="_blank" rel="noopener">Скачать ChatGPT с Codex ↗</a><p>Откройте приложение ChatGPT на компьютере и выберите Codex слева. Если приложения ещё нет, нажмите кнопку выше, затем Download ChatGPT. В браузере обычный чат не видит папку на компьютере. Нужна подписка ChatGPT Plus или выше: на бесплатном тарифе лимитов может не хватить на установку.</p></header>
+<a class="action" href="https://learn.chatgpt.com/docs/app#getting-started" target="_blank" rel="noopener">Скачать ChatGPT с Codex ↗</a><p>Откройте приложение ChatGPT на компьютере и выберите Codex слева. Если приложения ещё нет, нажмите кнопку выше, затем Download ChatGPT. В браузере обычный чат не видит папку на компьютере. Для курса рекомендуем ChatGPT Plus или выше. На бесплатном тарифе лимитов может не хватить на установку.</p></header>
+<p><a class="resume-link" href="#resume">Уже начали, но установка остановилась? ↓</a></p>
 <section><h2><b>1.</b> Скачайте</h2>
-<a class="action" href="files/reels-hub-v1.zip" download>Рилс Хаб ↓</a></section>
+<a class="action" href="files/reels-hub-v1.zip?v=1.2.5" download>Рилс Хаб 1.2.5 ↓</a></section>
 <section><h2><b>2.</b> Распакуйте архив</h2>
-<p><b>Windows.</b> В «Загрузках» нажмите на ZIP правой кнопкой → «Извлечь всё» → «Извлечь». Внутри получившейся папки откройте <strong>reels-hub</strong>.</p><p><b>Mac.</b> Дважды нажмите на ZIP. Если папка <strong>reels-hub</strong> уже появилась, откройте её.</p><p>Внутри должны быть видны две папки рядом, <strong>code</strong> и <strong>input</strong>.</p></section>
+<p><b>Windows.</b> В «Загрузках» нажмите на ZIP правой кнопкой → «Извлечь всё» → «Извлечь». Внутри получившейся папки откройте <strong>reels-hub</strong>.</p><p><b>Mac.</b> Дважды нажмите на ZIP. Если папка <strong>reels-hub</strong> уже появилась, откройте её.</p><p>Внутри <strong>reels-hub</strong> рядом лежат папки <strong>code</strong> и <strong>input</strong>. До первого запуска сохраните всю папку reels-hub на компьютере там, где вы можете создавать файлы. Если уже начали установку, оставьте папку на месте.</p></section>
 <section><h2><b>3.</b> Откройте папку в Codex</h2>
 <p>Выберите «Открыть папку» и укажите <strong>reels-hub</strong> как основную папку отдельного локального проекта. Начните новый чат в этом проекте. Скопируйте текст ниже, вставьте его в чат и нажмите Enter.</p>
-<div class="row"><strong id="phrase">Проверь, видишь ли ты в основной папке AGENTS.md, first-run.md и VERSION. Если да, назови версию, прочитай инструкции и выполни «Старт» по first-run.md. Если нет, остановись и скажи, какую папку открыть.</strong><button type="button" id="copy" class="action">Скопировать</button></div><span id="status" role="status"></span>
+<div class="row"><strong id="phrase">Проверь, видишь ли ты в основной папке AGENTS.md, first-run.md и VERSION. Если да, назови версию, прочитай инструкции и выполни «Старт» по first-run.md. Для загрузки программ запроси разовый доступ к сети. Если нужна моя помощь, давай по одному действию. Если нет, остановись и скажи, какую папку открыть.</strong><button type="button" id="copy" class="action">Скопировать</button></div><span id="status" role="status"></span>
 </section>
-<p><strong>Сначала агент назовёт версию.</strong> Дальше он скачает программы для монтажа. Проверьте, что именно он просит разрешить. Загрузка может занять больше 20 минут. Ярлык «Мой монтажёр» можно пропустить.</p>
+<p><strong>Сначала агент назовёт версию.</strong> Дальше он скачает программы для монтажа. Если появится запрос на загрузку программ для монтажа, разрешите её один раз. Полный доступ к компьютеру включать не нужно. Загрузка может занять больше 20 минут. Ярлык «Мой монтажёр» можно пропустить.</p>
 <p>Появились три образца шрифта? Установка прошла. Выберите шрифт и цвета по картинкам. Перетащите в чат 2-3 любимых ролика или пришлите ссылки. Монтажёр запомнит ваш выбор.</p>
-<details><summary>Если не получилось</summary>
+<section id="resume" aria-labelledby="resume-title">
+<h2 id="resume-title">Установка остановилась?</h2>
+<p>Если агент пишет «не удалось скачать», «папка недоступна» или не находит файлы на сервере, оставьте архив и папку на месте.</p>
+<p>Нажмите кнопку ниже. Вставьте команду <strong>в тот же чат</strong> с монтажёром и отправьте её.</p>
+<button type="button" class="action" id="copy-resume">Скопировать команду для продолжения</button>
+<span id="resume-status" role="status"></span>
+<details id="resume-text"><summary>Показать команду</summary><p id="resume-phrase">Продолжи установку Рилс Хаба в текущей рабочей папке. Если ты уже создал рабочую копию, используй её. Не создавай ещё одну. Проверь доступ на запись и прочитай AGENTS.md и first-run.md. Если установка идёт, дождись результата. Если она остановилась, запроси разовое разрешение на запуск штатного установщика с доступом к сети. На Mac запусти /bin/sh code/setup.sh, на Windows следуй first-run.md. При ошибке сети проверь доступ к нужным адресам. Не меняй настройки компьютера и не обходи запреты. Используй сообщения об ошибках из этого чата. Если нужен мой клик, дай одно действие и дождись «Готово». Скриншоты не проси. После успешной проверки покажи варианты шрифта. Если продолжить нельзя, дай короткий текст для поддержки без личных данных.</p></details>
+<p>Если агент попросит разрешение скачать программы для монтажа, выберите разовое разрешение. Если попросит что-то сделать, выполните один шаг и ответьте «Готово».</p>
+<p>Звуки подключим после установки монтажёра. Если продолжить не получится, в закрытый чат можно отправить короткий текст, который подготовит агент.</p>
+</section>
+<details><summary>Другие вопросы об установке</summary>
 <p><strong>Не видите Codex?</strong> Нажмите стрелку рядом с Download ChatGPT и выберите свою систему. На Mac нажмите слева вверху  → «Об этом Mac». Для чипа M выберите Apple silicon, для Intel выберите Intel.</p>
 <figure class="download"><img src="files/screens/u0-new-download.png" alt="Меню Download ChatGPT для Mac и Windows"></figure>
 <p>Откройте скачанный файл в списке ↓ вверху окна. На Mac перетащите значок в «Программы» (Applications). В Windows нажмите «Установить» (Install). Запустите ChatGPT, нажмите «Войти» (Sign in) и используйте привычный способ входа в ChatGPT. Впервые здесь? Нажмите «Зарегистрироваться» (Sign up) и укажите почту. В боковой панели выберите Codex.</p>
@@ -53,17 +65,27 @@ main{padding:10px 0}header{padding:12px 0 2px}section,details{margin:8px 0;paddi
 <p>В Windows после «Извлечь всё» вверху окна появится папка с названием архива. Внутри выберите reels-hub. Не перемещайте её. Если в проекте несколько папок, откройте его меню → Edit project → Add folder. Добавьте reels-hub, наведите на неё курсор и выберите Make primary. Начните новый чат. Нажали «Скопировать»? Щёлкните в чате, нажмите ⌘ + V на Mac или Ctrl + V в Windows, затем Enter.</p>
 <figure><img src="files/screens/u0-new-chat.png" alt="Сообщение Старт с выбранной папкой reels-hub"><figcaption>Схема чата Codex. Проверьте имя папки под сообщением.</figcaption></figure>
 <p><strong>Агент не видит VERSION?</strong> Вернитесь к шагу 2. Если он видит файлы, но пишет No module named PIL, отправьте ему «Выполни установку по first-run.md. Сначала установи зависимости, потом запусти диагностику».</p>
-<p><strong>Прошло 20 минут без сообщений?</strong> Проверьте, не ждёт ли приложение разрешения. Проверьте интернет и напишите «Помощь» в том же чате.  Если закончились сообщения, дождитесь указанного времени и напишите «Продолжи установку».</p>
+<p><strong>Прошло 20 минут без сообщений?</strong> Проверьте, не ждёт ли приложение разрешения. Если загрузка прервалась, воспользуйтесь <a href="#resume">командой для продолжения</a>.  Если закончились сообщения, дождитесь указанного времени и напишите «Продолжи установку».</p>
 <figure class="permit"><div><img src="files/screens/u0-new-permission.png" alt="Yes, proceed"></div><figcaption>Пример разового разрешения в другой версии Codex. Yes, proceed означает «Да, продолжить».</figcaption></figure>
 <p>Команды в терминале вводить не нужно. Если появилось окно Python, это программа для монтажа. На Mac нажмите «Продолжить». В Windows отметьте Add Python to PATH и нажмите Install Now. Пароль от Mac вводите только в окне macOS. В чат и терминал пароли не пишите.</p>
 <p>Когда монтажёр предложит добавить дубли, переходите к уроку 1. В следующий раз дважды нажмите «Мой монтажёр» на Рабочем столе. Если ярлыка нет или он не сработал, откройте уже настроенный проект reels-hub в Codex.</p>
 <p><strong>У вас Claude вместо ChatGPT?</strong> <a href="https://claude.com/download" target="_blank" rel="noopener">Скачайте Claude для компьютера</a>. Войдите, выберите Code → Local и откройте reels-hub. Напишите «Старт». Для Claude Code нужен платный тариф, например Pro.</p></details>
 <footer><a href="portal.html">Все уроки</a><a class="action" href="urok-01.html">К уроку 1 →</a></footer>
 </main><script>
-document.getElementById('copy').onclick=async()=>{
- const p=document.getElementById('phrase'),s=document.getElementById('status');
- try{await navigator.clipboard.writeText(p.textContent);s.textContent='В чате нажмите ⌘ + V на Mac или Ctrl + V в Windows.'}
- catch{const r=document.createRange(),sel=getSelection();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);
- s.textContent=document.execCommand('copy')?'Скопировано!':'Выберите «Копировать» у выделенного текста.'}
+function bindCopy(button,phrase,status) {
+ const byId=id=>document.getElementById(id);
+ byId(button).onclick=async()=>{
+  const p=byId(phrase),s=byId(status);
+  let ok=false;
+  try{await navigator.clipboard.writeText(p.textContent);ok=true}
+  catch{
+   const details=p.closest('details');if(details)details.open=true;
+   const r=document.createRange(),sel=getSelection();r.selectNodeContents(p);sel.removeAllRanges();sel.addRange(r);
+   try{ok=document.execCommand('copy')}catch{}
+  }
+  s.textContent=ok?'Скопировано. В чате нажмите ⌘ + V на Mac или Ctrl + V в Windows, затем Enter.':'Выделите команду и выберите «Копировать».';
+ };
 }
+bindCopy('copy','phrase','status');
+bindCopy('copy-resume','resume-phrase','resume-status');
 </script><script type="module" src="lesson-page.js"></script></body></html>

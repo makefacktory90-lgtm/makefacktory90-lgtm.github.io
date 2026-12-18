@@ -85,7 +85,7 @@
   <div class="studio-hero">
     <img class="studio-mascot" src="design-assets/ira-maskot.jpg" alt="">
     <h1>Вы снимаете,<br>Codex монтирует.</h1>
-    <a class="button" href="files/reels-hub-v1.zip" download>Скачать архив</a>
+    <a class="button" href="files/reels-hub-v1.zip?v=1.2.5" download>Скачать архив 1.2.5</a>
     <p id="backup-note"><span>Не скачивается? Напишите в <a href="#support">закрытый чат</a>.</span><a id="backup-link" hidden>Запасная ссылка</a></p>
     <span data-video-date hidden></span>
   </div>
@@ -96,12 +96,12 @@
     <ol class="steps">
       <li>Распакуйте архив на компьютере. В Windows выберите «Извлечь всё».</li>
       <li>В Codex откройте папку reels-hub, внутри которой видны code и input.</li>
-      <li>В новом чате этой папки напишите «Старт».</li>
+      <li>В новом чате этой папки напишите «Старт». Если появится запрос на загрузку программ для монтажа, разрешите её один раз.</li>
     </ol>
-    <p class="setup">Когда появятся три образца шрифта, монтажёр готов к настройке. Если чат спрашивает, что запустить, откройте урок 0 и скопируйте команду из шага 3.</p>
+    <p class="setup">Появились три образца шрифта? Монтажёр установлен. Теперь можно выбрать цвета и добавить звуки.</p>
     <div class="help">
-      <a class="button" href="urok-00.html">Установка по шагам</a>
-      <span>Для Claude Code тоже есть инструкция. <a href="urok-00.html">Урок 0</a></span>
+      <a class="button" href="urok-00.html?v=1.2.5">Установка по шагам</a>
+      <a href="urok-00.html?v=1.2.5#resume" style="color:inherit;text-decoration:underline;text-underline-offset:4px;font-weight:800">Установка остановилась?</a>
     </div>
   </section>
 
@@ -137,6 +137,13 @@
 </main>
 <script type="module" src="portal.js?v=20261217b"></script>
 <script type="module">
+  if (location.hash === '#resume') {
+    const resume = () => {
+      if (!document.getElementById('app').hidden) location.replace('urok-00.html?v=1.2.5#resume');
+    };
+    document.getElementById('gate-form').addEventListener('submit', () => queueMicrotask(resume));
+    window.addEventListener('DOMContentLoaded', resume, {once:true});
+  }
   const backup = document.querySelector('#backup-link[href]');
   if (backup) backup.textContent = 'Запасная ссылка';
 </script>
