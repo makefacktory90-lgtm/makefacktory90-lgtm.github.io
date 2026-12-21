@@ -17,7 +17,7 @@ export function isLessonOpen(l){return new URLSearchParams(location.search).has(
 export const doors=[
 {num:1,openDate:'2026-12-17',day:'17 декабря',title:'Звук',summary:'Послушаем, как меняют сцену шлепок, лязг, стук печати и пауза.',page:'./dver-01.html'},
 {num:2,openDate:'2026-12-19',day:'19 декабря',title:'День ваших вопросов',summary:'Собираем, где вы застряли, и отвечаем в закрытом чате.',page:null},
-{num:3,openDate:'2026-12-22',day:'22 декабря',title:'Режиссёр',summary:'Клод прочитает ваш сценарий и подскажет, что можно убрать.',page:null},
+{num:3,openDate:'2026-12-22',day:'22 декабря',title:'Режиссёр',summary:'Сократите сценарий, соберите карту героя и поставьте три плана своего фильма.',page:'./dver-03.html'},
 {num:4,openDate:'2026-12-24',day:'24 декабря',title:'Разбор ваших роликов',summary:'Присылаете ролик в чат, Ира даёт правки.',page:null},
 {num:5,openDate:'2026-12-26',day:'26 декабря',title:'Ваш герой и пакет v2',summary:'Герой для ваших роликов, бумага и пластилин внутри, новая версия пакета.',page:null},
 ];

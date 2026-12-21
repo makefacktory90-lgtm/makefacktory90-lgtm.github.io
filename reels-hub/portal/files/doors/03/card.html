@@ -1,0 +1,49 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src blob: data:; connect-src 'none'"><title>Карта персонажа</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f5f4ed;color:#142e2f;font:17px/1.45 system-ui,sans-serif}main{max-width:1060px;margin:auto;padding:26px 18px 48px}h1{font-size:clamp(34px,6vw,67px);line-height:1;letter-spacing:-.05em;margin:10px 0 16px}p{max-width:780px;margin:9px 0}small{font-weight:750;letter-spacing:.13em;color:#a52a21}canvas{width:100%;display:block;border-radius:10px}#tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:14px 0}
+article{padding:15px;background:white;border-radius:12px}b{display:block;font-size:19px;margin-bottom:8px}input{width:100%;min-width:0;accent-color:#166861;cursor:pointer;margin:4px 0}input[type=range]{height:25px}input[type=file]{font:14px system-ui}input::file-selector-button,button{font:650 16px system-ui;background:#144643;color:white;padding:11px 14px;border:none;border-radius:8px;cursor:pointer}label{font-size:15px;display:block;margin:7px 0}output{float:right}button:disabled{background:#d2d7d4;color:#495352;cursor:default}#clear{background:none;color:#78352c}aside{font-size:15px;margin-top:18px;border-top:1px solid #899795;padding-top:10px}
+#display{background:#f5f4ed;padding:8px 0;z-index:1}#status{font-size:15px;font-weight:600}#download{background:#b12b21}#download:disabled{background:#d2d7d4}
+@media(max-width:670px){#tools{grid-template-columns:auto}#display{position:sticky;top:0}article{min-width:0}main{padding:16px 12px}button{font-size:15px}}
+@media(max-height:500px){#display{position:static}}
+</style></head>
+<body><main><small>ПРАКТИКУМ　/　ЛИСТ ГЕРОЯ</small><h1>Карта персонажа</h1>
+<p>Выберите два фото в полный рост на сером фоне и один крупный портрет. В первых двух окнах сдвиньте верхний край до основания шеи. Ступни оставьте целиком. Справа проверьте глаза, волосы и подбородок.</p>
+<div id="display"><canvas width="1920" height="1080" aria-label="Предпросмотр карты"></canvas>
+<p id="status" role="status">Выбрано 0 из 3 фото.</p></div>
+<div id="tools"></div>
+<label><input type="checkbox" id="check" style="width:auto"> Вижу только одно лицо. Обе фигуры в одной одежде и целиком от шеи до обуви.</label>
+<button id="download" disabled>Скачать карту PNG</button> <button id="clear">Очистить</button>
+<aside>Фотографии остаются в вашем браузере. Страница работает без интернета и не удаляет фон. Используйте свои снимки или получите согласие героя. После закрытия вкладки фото придётся выбрать заново. Для нового костюма сохраните ещё одну карту с тем же портретом.</aside>
+</main><script>
+const $=s=>document.querySelector(s),c=$('canvas'),g=c.getContext('2d'),names=['Спереди','Со спины','Портрет'],slots=[],ok=$('#check'),save=$('#download');
+function draw(note=''){
+g.fillStyle='#bababa';g.fillRect(0,0,c.width,c.height);g.imageSmoothingQuality='high';
+slots.forEach(({img,inputs},i)=>{
+let x=i*580,w=i===2?760:580,h=1080;
+if(img){
+let [top,bot,left,right]=inputs.map(el=>Number(el.value)/100);
+let sw=img.naturalWidth*(1-left-right),sh=img.naturalHeight*(1-top-bot),q=Math.min(w/sw,h/sh);
+g.drawImage(img,img.naturalWidth*left,img.naturalHeight*top,sw,sh,x+(w-sw*q)/2,(h-sh*q)/2,sw*q,sh*q);
+}else{
+g.fillStyle=['#dddeda','#cccfcf','#b9bdbb'][i];g.fillRect(x,0,w,h);g.textAlign='center';g.fillStyle='#324044';g.font='600 100px system-ui';g.fillText('0'+(i+1),x+w/2,522);g.font='500 53px system-ui';g.fillText(names[i],x+w/2,610)
+}});
+let n=slots.filter(s=>s.img).length;save.disabled=n!==3||!ok.checked;
+$('#status').textContent=note||(n===3?'Сверьте границы на карте и поставьте галочку под фотографиями.':'Выбрано '+n+' из 3 фото.');
+}
+names.forEach((name,i)=>{
+let card=document.createElement('article');$('#tools').append(card);card.innerHTML='<b>0'+(i+1)+'　'+name+'</b><input type="file" accept="image/jpeg,image/png,image/webp" aria-label="'+name+'">';
+let slot={img:null,inputs:[],seq:0};slots.push(slot);
+['Убрать сверху','Снизу','Слева','Справа'].forEach((name,j)=>{
+let row=document.createElement('label');row.innerHTML=name+'<output></output><input type="range" min="0" max="'+(j===0?55:40)+'" value="'+(j===0&&i!==2?18:0)+'">';
+card.append(row);let r=row.querySelector('input');slot.inputs.push(r);r.oninput=()=>{row.querySelector('output').value=r.value+'%';ok.checked=false;draw()};r.oninput()
+});
+card.querySelector('input').onchange=async e=>{
+let file=e.target.files[0];if(!file)return;let seq=++slot.seq;ok.checked=false;slot.img=null;draw('Открываю фото…');
+let u=URL.createObjectURL(file),im=new Image();im.src=u;
+try{await im.decode();if(seq===slot.seq){slot.img=im;draw()}}catch{if(seq===slot.seq)draw('Откройте другое фото в формате JPG, PNG или WebP.')}finally{URL.revokeObjectURL(u)}
+};
+});
+ok.onchange=()=>draw(ok.checked&&slots.every(s=>s.img)?'Карта готова. Скачайте её перед закрытием.':'');
+$('#clear').onclick=()=>{slots.forEach(s=>{s.img=null;s.seq++;s.inputs.forEach(r=>{r.value=r.defaultValue;r.oninput()})});document.querySelectorAll('input[type=file]').forEach(f=>f.value='');ok.checked=false;draw()};
+save.onclick=()=>{if(save.disabled)return;c.toBlob(b=>{if(!b)return draw('Не удалось создать файл. Попробуйте ещё раз.');let a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='Герой-А.png';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),30000);$('#status').textContent='Герой-А.png · 1920 × 1080. Проверьте папку загрузок.'},'image/png')};draw()
+</script></body></html>
