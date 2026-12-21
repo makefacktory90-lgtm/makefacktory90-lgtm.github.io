@@ -1,4 +1,4 @@
-import { VIDEO_DATE, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js?v=20261222';
+import { VIDEO_DATE, lessons, isLessonOpen, doors, isOpenByDate } from './lessons-data.js?v=20261221-open3';
 const here = './' + location.pathname.split('/').pop();
 const lesson = lessons.find(item => item.page === here);
 const door = doors.find(item => item.page === here);
