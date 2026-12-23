@@ -41,28 +41,30 @@ section{padding:20px 0}
 .browser-option ol{padding-left:22px}.browser-option li{margin:8px 0}
 .browser-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:14px 0;font-weight:700;font-size:15px}
 .browser-actions .open-astra,#copy-astra{display:inline-block;cursor:pointer;background:var(--paper);color:#171513;text-decoration:none;padding:12px 16px;font:bold 15px/1.35 var(--body);border:0;border-radius:10px}
-.browser-actions .open-astra{background:#ce1720;color:white}
+.browser-actions .open-astra{background:#ce1720;color:white;text-align:center}.browser-actions .open-astra:hover{background:#aa1019}.browser-option .browser-hint{font-size:14px;color:#d9d4ce}
 #copy-info{color:#ffd7a0;font-size:15px}#copy-text{width:100%;height:130px;font-size:16px}
 @media(max-width:600px){.browser-option{padding:18px 17px;font-size:15px}.browser-option summary{font-size:16px}}
 </style></head>
 <body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small>/ РИЛС ХАБ</small></a><a href="portal.html">← К урокам</a></header>
 <main><div class="intro"><div class="tag">Урок 1</div><h1>Наговорили и ушли</h1><p>У вас в телефоне будет рилс с вашим голосом и титрами.</p></div>
 <aside id="browser" class="browser-option">
-  <small>Дополнительная версия · Астра в браузере</small>
+  <small>Астра в браузере · Дополнительная версия</small>
   <h2>Если приложение установить не получается</h2>
-  <p>Если вы пока побаиваетесь установки или на рабочем компьютере нельзя скачивать приложения, начните в браузере.</p>
-  <p><strong>Для монтажа всерьёз я всё-таки рекомендую приложение на компьютере.</strong> Рилс у вас может быть на 15 секунд, а наговорили вы на полчаса )) В приложении у монтажёра под рукой все дубли, ваши настройки и прошлые версии. Завтра можно попросить «Верни паузу из третьего дубля» и не пересылать всё заново.</p>
+  <p>Для серьёзного монтажа я всё-таки рекомендую установить приложение ChatGPT на компьютер и работать в Codex, как мы разбирали в <a href="urok-00.html">уроке 0</a>. Так вам будут доступны все возможности РилсХаба.</p>
+  <p>У вашего агента сразу окажутся под рукой все дубли, настройки и прошлые версии ролика. Можно будет вернуться к монтажу на следующий день и просто попросить «Верни, пожалуйста, паузу из третьего дубля».</p>
+  <p>Если установить приложение пока не получается или вам удобнее работать в браузере, я подготовила для вас лайт-версию. В ней можно выбрать удачные реплики, поправить титры и сохранить короткий ролик со своим голосом.</p>
+  <div class="browser-actions"><a class="open-astra" href="astra-web-2.0.1.html">Открыть монтажную · Лайт-версия</a><a href="files/astra-web-2.0.1.zip" download>Скачать комплект · 49 МБ</a></div>
+  <p class="browser-hint">Откройте в Chrome на компьютере. Для первой пробы внутри уже есть два коротких дубля.</p>
   <details>
-    <summary>Как собрать первый рилс в браузере</summary>
+    <summary>Как пользоваться лайт-версией и что отправить в чат</summary>
     <p><b>Можно начать прямо в ChatGPT.</b> Скопируйте инструкцию, вставьте в новый чат и отправьте. Прикрепите короткий ролик, которым готовы поделиться. Если чат может собрать видео, проверьте план и напишите «Поехали».</p>
     <div class="browser-actions"><button type="button" id="copy-astra">Скопировать инструкцию Астры</button><a href="files/astra-web-2.0.1.txt" download="Астра.txt">Скачать TXT</a></div>
     <div role="status" id="copy-info"></div>
     <textarea id="copy-text" aria-label="Инструкция Астры" readonly hidden></textarea>
-    <p><b>Чат не принимает видео, не слышит речь или не отдаёт MP4?</b> Откройте монтажную в Chrome на компьютере. Видео останется в браузере. В чат вы сами отправите только текст, если захотите.</p>
-    <div class="browser-actions"><a class="open-astra" href="astra-web-2.0.1.html">Открыть монтажную</a><a href="files/astra-web-2.0.1.zip" download>Скачать комплект · 49 МБ</a></div>
+    <p><b>Чат не принимает видео, не слышит речь или не отдаёт MP4?</b> Нажмите «Открыть монтажную · Лайт-версия». Видео останется в браузере. В чат вы сами отправите только текст, если захотите.</p>
     <ol>
       <li>Начните с кнопки «Проба на 5 секунд». Нажмите «Поехали», скачайте MP4 и послушайте, осталась ли пауза перед словом «оставила».</li>
-      <li>Нажмите «Другие дубли» и выберите до трёх коротких MP4 с русской речью. Общий предел для входных файлов составляет 3 минуты и 400 МБ.</li>
+      <li>Нажмите «Другие дубли» и выберите до трёх коротких MP4 с русской речью. Вместе до 3 минут и 400 МБ.</li>
       <li>Нажмите «Скопировать задание». Проверьте текст и отправьте его в чат. Вставьте ответ целиком в монтажную и нажмите «Применить ответ». Можно обойтись без чата и выбрать фразы галочками.</li>
       <li>Проверьте, не остались ли повторы. Кнопка ▶ проигрывает фразу. Сверьте с голосом имена, числа и короткие слова вроде «не». Титры можно исправить прямо в строке.</li>
       <li>Нажмите «Поехали» и «Скачать MP4». Сохраните ролик до закрытия вкладки или следующей правки.</li>
