@@ -31,9 +31,46 @@ section{padding:20px 0}
 .line{flex-wrap:wrap;padding:12px;gap:8px}
 .line button{margin-left:auto}
 }
+.browser-option{background:#242222;border:1px solid #494543;border-radius:18px;padding:24px 30px;margin:0 0 18px;font:16px/1.52 var(--body);scroll-margin-top:16px}
+.browser-option small{display:block;color:#ff9793;font-size:13px;font-weight:800;letter-spacing:.055em;text-transform:uppercase;margin-bottom:8px}
+.browser-option h2::before{display:none;counter-increment:none}
+.browser-option p{margin:10px 0}
+.browser-option summary{font-size:17px;padding:14px 0 0;color:#ffaaa6}
+.browser-option details{border-top:1px solid #57514e;margin-top:16px;padding-bottom:0}
+.browser-option details[open] summary{margin-bottom:17px}
+.browser-option ol{padding-left:22px}.browser-option li{margin:8px 0}
+.browser-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin:14px 0;font-weight:700;font-size:15px}
+.browser-actions .open-astra,#copy-astra{display:inline-block;cursor:pointer;background:var(--paper);color:#171513;text-decoration:none;padding:12px 16px;font:bold 15px/1.35 var(--body);border:0;border-radius:10px}
+.browser-actions .open-astra{background:#ce1720;color:white}
+#copy-info{color:#ffd7a0;font-size:15px}#copy-text{width:100%;height:130px;font-size:16px}
+@media(max-width:600px){.browser-option{padding:18px 17px;font-size:15px}.browser-option summary{font-size:16px}}
 </style></head>
 <body class="lesson-page"><header class="studio-nav"><a class="brand" href="portal.html">ИРА<span>&amp;</span>AI <small>/ РИЛС ХАБ</small></a><a href="portal.html">← К урокам</a></header>
 <main><div class="intro"><div class="tag">Урок 1</div><h1>Наговорили и ушли</h1><p>У вас в телефоне будет рилс с вашим голосом и титрами.</p></div>
+<aside id="browser" class="browser-option">
+  <small>Дополнительная версия · Астра в браузере</small>
+  <h2>Если приложение установить не получается</h2>
+  <p>Если вы пока побаиваетесь установки или на рабочем компьютере нельзя скачивать приложения, начните в браузере.</p>
+  <p><strong>Для монтажа всерьёз я всё-таки рекомендую приложение на компьютере.</strong> Рилс у вас может быть на 15 секунд, а наговорили вы на полчаса )) В приложении у монтажёра под рукой все дубли, ваши настройки и прошлые версии. Завтра можно попросить «Верни паузу из третьего дубля» и не пересылать всё заново.</p>
+  <details>
+    <summary>Как собрать первый рилс в браузере</summary>
+    <p><b>Можно начать прямо в ChatGPT.</b> Скопируйте инструкцию, вставьте в новый чат и отправьте. Прикрепите короткий ролик, которым готовы поделиться. Если чат может собрать видео, проверьте план и напишите «Поехали».</p>
+    <div class="browser-actions"><button type="button" id="copy-astra">Скопировать инструкцию Астры</button><a href="files/astra-web-2.0.1.txt" download="Астра.txt">Скачать TXT</a></div>
+    <div role="status" id="copy-info"></div>
+    <textarea id="copy-text" aria-label="Инструкция Астры" readonly hidden></textarea>
+    <p><b>Чат не принимает видео, не слышит речь или не отдаёт MP4?</b> Откройте монтажную в Chrome на компьютере. Видео останется в браузере. В чат вы сами отправите только текст, если захотите.</p>
+    <div class="browser-actions"><a class="open-astra" href="astra-web-2.0.1.html">Открыть монтажную</a><a href="files/astra-web-2.0.1.zip" download>Скачать комплект · 49 МБ</a></div>
+    <ol>
+      <li>Начните с кнопки «Проба на 5 секунд». Нажмите «Поехали», скачайте MP4 и послушайте, осталась ли пауза перед словом «оставила».</li>
+      <li>Нажмите «Другие дубли» и выберите до трёх коротких MP4 с русской речью. Общий предел для входных файлов составляет 3 минуты и 400 МБ.</li>
+      <li>Нажмите «Скопировать задание». Проверьте текст и отправьте его в чат. Вставьте ответ целиком в монтажную и нажмите «Применить ответ». Можно обойтись без чата и выбрать фразы галочками.</li>
+      <li>Проверьте, не остались ли повторы. Кнопка ▶ проигрывает фразу. Сверьте с голосом имена, числа и короткие слова вроде «не». Титры можно исправить прямо в строке.</li>
+      <li>Нажмите «Поехали» и «Скачать MP4». Сохраните ролик до закрытия вкладки или следующей правки.</li>
+    </ol>
+    <p>В скачанном комплекте откройте «Астра.html» после распаковки. На телефоне можно попробовать чат. Монтажную проверили в Chrome на компьютере.</p>
+    <p><b>Дальше идут шаги для приложения.</b> Если уже скачали свой ролик, задание выполнено.</p>
+  </details>
+</aside>
 <article>
 <section><h2>Снимите 2-3 дубля</h2><p>Поставьте телефон вертикально на уровне глаз. Два-три раза ответьте на один вопрос клиента. Сбились? Продолжайте. Удачную фразу можно взять из другого дубля.</p></section>
 <section><h2>Передайте записи агенту</h2><p>На компьютере откройте чат с агентом из <a href="urok-00.html">урока 0</a>. Нажмите «Скопировать», вставьте фразу в чат и отправьте.</p><div class="line"><span>Открой папку input/takes для моих дублей.</span><button type="button">Скопировать</button></div>
@@ -89,5 +126,27 @@ for(const b of document.querySelectorAll('.line button')){
   }
   b.timer=setTimeout(()=>{b.textContent='Скопировать';b.classList.remove('ok')},2600)
  }
+}
+const browserOption=document.querySelector('#browser details')
+const showOption=()=>{if(location.hash==='#browser')browserOption.open=true}
+showOption()
+addEventListener('hashchange',showOption)
+document.querySelector('#copy-astra').onclick=async()=>{
+ const status=document.querySelector('#copy-info'),field=document.querySelector('#copy-text')
+ status.textContent='Открываю инструкцию…'
+ try{
+  const result=await fetch('files/astra-web-2.0.1.txt')
+  if(!result.ok)throw Error()
+  const text=await result.text()
+  if(!text.startsWith('АСТРА • РилсХаб'))throw Error()
+  field.value=text
+  try{
+   await navigator.clipboard.writeText(text)
+   field.hidden=true;status.textContent='Скопировано. Вставьте в новый чат и отправьте.'
+  }catch{
+   field.hidden=false;field.focus();field.select()
+   status.textContent='Выделила инструкцию. Нажмите «Копировать» или Ctrl+C, на Mac ⌘C.'
+  }
+ }catch{status.textContent='Не удалось загрузить инструкцию. Откройте «Скачать TXT» или возьмите «Астра.txt» из комплекта.'}
 }
 </script></body></html>

@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Астра в браузере · РилсХаб</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f6f2e7;color:#241e24;font:17px/1.5 system-ui,sans-serif}
+nav{display:flex;align-items:center;justify-content:space-between;padding:0 4%;background:#241e24;height:46px;color:#fff;font-size:14px}a{color:inherit;text-underline-offset:3px}
+main{width:min(580px,90%);margin:10vh auto}h1{font-size:clamp(35px,6vw,51px);line-height:1.04;letter-spacing:-.04em}progress{width:100%;accent-color:#c23527}iframe{width:100%;height:calc(100dvh - 46px);border:0;display:block}[hidden]{display:none}
+</style></head>
+<body hidden>
+<nav><a href="urok-01.html#browser">← К уроку 1</a><a href="files/astra-web-2.0.1.zip" download>Скачать комплект</a></nav>
+<main><h1>Астра в браузере</h1><p id="state" role="status">Загружаю монтажную и распознавание русской речи. Вместе около 49 МБ.</p>
+<progress aria-label="Загрузка монтажной"></progress>
+<p>Если окно не откроется, <a href="files/astra-web-2.0.1.zip" download>скачайте комплект</a>, распакуйте его и откройте «Астра.html» в Chrome на компьютере.</p></main>
+<iframe hidden title="Монтажная Астры" allow="clipboard-write 'self'"></iframe>
+<script type="module">
+import {lessons,isLessonOpen} from './lessons-data.js?v=20261221-open3'
+const lesson=lessons.find(x=>x.page==='./urok-01.html')
+if (sessionStorage.getItem('reelsHubUnlocked')!=='true'||!lesson||!isLessonOpen(lesson)) {
+ location.replace('portal.html')
+} else {
+ document.body.hidden=false
+ const state=document.getElementById('state'),bar=document.querySelector('progress'),frame=document.querySelector('iframe')
+ try{
+  if(!('DecompressionStream' in window))throw Error()
+  const response=await fetch('files/astra-web-2.0.1.zip',{signal:AbortSignal.timeout(180000)})
+  if(!response.ok)throw Error()
+  const chunks=[],reader=response.body.getReader()
+  let n=0
+  while(true){
+   const {done,value}=await reader.read()
+   if(done)break
+   n+=value.length
+   chunks.push(value)
+   bar.value=Math.min(.99,n/49080977)
+  }
+  state.textContent='Открываю монтажную…'
+  // Extract only the fixed, verified HTML member of this versioned offline kit.
+  const part=new Blob(chunks).slice(4714,48913226)
+  const raw=await new Response(part.stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer()
+  const digest=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',raw)),b=>b.toString(16).padStart(2,'0')).join('')
+  if(digest!=='6420a6d6f4675bac367dc7a8b1c8c553424b22c72e7c723f9601ce817a8e5675')throw Error()
+  const url=URL.createObjectURL(new Blob([raw],{type:'text/html;charset=UTF-8'}))
+  frame.onload=()=>{document.querySelector('main').hidden=true;frame.hidden=false;URL.revokeObjectURL(url)}
+  frame.src=url
+ }catch{
+  bar.hidden=true;state.textContent='Монтажная не загрузилась. Проверьте соединение и обновите страницу или скачайте комплект ниже.'
+ }
+}
+</script></body></html>
